@@ -1,6 +1,14 @@
 \ 18.Jan.2004  ~ruv
 \ $Id: devel/~pinka/lib/multi/critical.f,v since-d5f7136 2004/01/20 22:08:39 ruv Exp $
 
+( ENTER-CS можно сделать в потоке несколько раз,
+  потом столько же LEAVE-CS
+  Пока входов больше - другой поток не войдет,
+  если выходов больше - можно будет войти
+  только после выполнения ActivateCSs
+  /WinXP/
+)
+
 WINAPI: InitializeCriticalSection  KERNEL32.DLL
 WINAPI: EnterCriticalSection       KERNEL32.DLL
 WINAPI: LeaveCriticalSection       KERNEL32.DLL
