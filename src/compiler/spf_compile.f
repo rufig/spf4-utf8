@@ -7,6 +7,11 @@
 
 HEX
 
+: HERE ( -- addr ) \ 94
+\ addr - указатель пространства данных.
+  DP @ DUP TO :-SET
+;
+
 : _COMPILE,  \ 94 CORE EXT
 \ Интерпретация: семантика не определена.
 \ Выполнение: ( xt -- )
@@ -14,8 +19,8 @@ HEX
 \ семантике выполнения текущего определения.
   SetOP
   0E8 C,              \ машинная команда CALL
-  HERE CELL+ - ,
-  HERE TO LAST-HERE
+  DP @ CELL+ - ,
+  DP @ TO LAST-HERE
 ;
 
 : COMPILE,  \ 94 CORE EXT
