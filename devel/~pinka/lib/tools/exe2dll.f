@@ -269,7 +269,7 @@ VARIABLE image-offs
 
   HERE >R
 
-  HERE >rva 0 ,                 \ NameOrdinals
+  HERE >rva 0 W,                 \ NameOrdinals
   HERE 1+ >rva  S" sfind" S", 0 C, \ names itself
   HERE >rva     SWAP ,          \ array of rva names
   HERE >rva     ['] sfind >RVA ,  \ array of rva functions
