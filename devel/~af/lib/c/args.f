@@ -1,4 +1,4 @@
-\ $Id: devel/~af/lib/args.f,v since-8394085 2003/01/10 16:44:16 anfilat Exp $
+\ $Id: devel/~af/lib/c/args.f,v since-c56a54b 2003/01/18 09:02:11 anfilat Exp $
 \ Приведение строки аргументов к C-виду - число аргументов + массив аргументов
 
 : NextArg ( -- c-addr u )

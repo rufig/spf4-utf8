@@ -1,0 +1,21 @@
+\ $Id: devel/~af/lib/c/enum.f,v since-c56a54b 2003/01/18 09:02:11 anfilat Exp $
+\ Создание серии констант
+\ enum{ , zero , one DROP 5 , five }
+
+VOCABULARY EnumSupport
+GET-CURRENT ALSO EnumSupport DEFINITIONS
+
+\ Создает очередную константу
+: , ( n -- n+1 )  DUP CONSTANT 1+ ;
+
+\ Заканчивает создание констант
+: } ( n -- )  DROP PREVIOUS ;
+
+SET-CURRENT
+
+\ Начинает создание серии констант, кладет 0 на стек
+: enum{
+  0
+  ALSO EnumSupport
+;
+PREVIOUS
