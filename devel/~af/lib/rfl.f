@@ -1,5 +1,6 @@
-\ Recent File List v1.0
-\ Andrey Filatkin, 2002
+\ $Id: devel/~af/lib/rfl.f,v since-d2ef447 2002/06/18 14:50:22 anfilat Exp $
+\ Andrey Filatkin, af@forth.org.ru
+\ Recent File List
 
 REQUIRE {            ~af/lib/locals.f
 REQUIRE GetIniString ~af/lib/ini.f

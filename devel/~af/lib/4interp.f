@@ -1,5 +1,7 @@
-\ Управляющие структуры, работающие в режиме интерпретации v2.1
-\ Andrey Filatkin, 2001-2002
+\ $Id: devel/~af/lib/4interp.f,v since-d2ef447 2002/06/18 14:50:22 anfilat Exp $
+\ Andrey Filatkin, af@forth.org.ru
+\ Work in spf3, spf4
+\ Управляющие структуры, работающие в режиме интерпретации
 \ использован код из
 \ http://wiki.forth.org.ru/Не явная компиляция  -  ~mak
 

@@ -1,5 +1,6 @@
-\ Работа с DIB'ом. v1.0.1
-\ Andrey Filatkin, 2001
+\ $Id: devel/~af/lib/DIBWork.f,v since-d2ef447 2002/06/18 14:50:22 anfilat Exp $
+\ Andrey Filatkin, af@forth.org.ru
+\ Работа с DIB'ом.
 \ Только 256 цветов.
 
 WINAPI: DeleteObject       GDI32.DLL

@@ -1,5 +1,6 @@
-\ Создание массива, описывающего тулбар v1.0.1
-\ Andrey Filatkin, 2001
+\ $Id: devel/~af/lib/toolbar.f,v since-d2ef447 2002/06/18 14:50:22 anfilat Exp $
+\ Andrey Filatkin, af@forth.org.ru
+\ Создание массива, описывающего тулбар
 
 0x00 CONSTANT TBSTYLE_BUTTON
 0x01 CONSTANT TBSTYLE_SEP

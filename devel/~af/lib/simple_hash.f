@@ -1,9 +1,11 @@
+\ $Id: devel/~af/lib/simple_hash.f,v since-d2ef447 2002/06/18 14:50:22 anfilat Exp $
+\ Andrey Filatkin, af@forth.org.ru
+\ Work in spf3, spf4
 \ Либа для работы с массивом строк. Для поиска строки в массиве
 \ используется ее хэш. Каждой строке может быть сопоставлено число.
 \ Создание массива - n_size ListCreate, где n_size - размер хэш-таблицы.
 \ В либе используется свой менеджер памяти, в связи с чем длина одной строки
 \ должна быть не больше чем n_size*4*4.
-\ Andrey Filatkin, 2002, af@forth.org.ru
 
 
 REQUIRE [IF]   lib/include/tools.f

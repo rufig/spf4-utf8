@@ -1,3 +1,4 @@
+\ $Id: devel/~af/lib/comments.f,v since-d2ef447 2002/06/18 14:50:22 anfilat Exp $
 \ еще один многострочный коментарий  :-) (~ruvim)
 : (*  ( -- )
   BEGIN

@@ -1,5 +1,6 @@
-\ Локальный стек v1.0.2
-\ Andrey Filatkin, 2001
+\ $Id: devel/~af/lib/locstack.f,v since-d2ef447 2002/06/18 14:50:22 anfilat Exp $
+\ Andrey Filatkin, af@forth.org.ru
+\ Локальный стек.
 \ опасная либа - заменяет на лету CATCH и THROW
 
 REQUIRE REPLACE-WORD lib/ext/patch.f
