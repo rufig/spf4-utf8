@@ -76,11 +76,18 @@ USER uExcep
 USER uFlags
 
 : param@ ( variant -- ... )
+\ переданные по ссылке переменные (обычный FORTH.NEGATE(VAR)) рекурсивно
+\ разворачиваются, как если бы были переданы значения.
+\ Это лишает некоторых возможностей, но зато логически чище,
+\ и удобнее использовать.
   >R
+  ." TYPE=" R@ W@ .
   R@ W@ 2 = IF R> 2 CELLS + @ DUP . ." ," EXIT THEN
   R@ W@ 3 = IF R> 2 CELLS + @ DUP . ." ," EXIT THEN
-  R@ W@ 8 = IF R> 2 CELLS + @ UASCIIZ> UNICODE> 2DUP TYPE ." ," EXIT THEN
-  RDROP
+  R@ W@ 8 = IF R> 2 CELLS + @ BSTR> 2DUP TYPE ." ," EXIT THEN
+  R@ W@ 0x400C = IF R> 2 CELLS + @ ." recurse variant:" RECURSE EXIT THEN
+." UNKNOWN PTYPE=" R@ W@ . R> 2 CELLS + @ 16 DUMP
+\  RDROP
 ;
 : params@ ( dispid -- ... )
   ." params="
@@ -97,6 +104,7 @@ USER uFlags
   DUP IsVariable@ IF EXECUTE @ EXIT THEN
   EXECUTE
 ;
+\ VARIABLE ISNT-REDIRECTED
 \ ===================== IDispatch ===================================
 
 IID_IClassFactory
@@ -123,6 +131,8 @@ Extends SPF.IUnknown
 ; METHOD
 
 : ::Invoke           ( puArgErr pExcepInfo pVarResult pDispParams wFlags lcid riid dispIdMember oid -- hresult )
+\ ISNT-REDIRECTED @ 0=
+\ IF S" \test1_.txt" R/W CREATE-FILE THROW TO H-STDOUT TRUE ISNT-REDIRECTED ! THEN
   Class.
   ." oid=" .
   ." dispIdMember=" DUP . >R

@@ -4,7 +4,7 @@ REGEDIT4
 @="Forth Class Test1"
 
 [HKEY_CLASSES_ROOT\CLSID\{C6DFBA32-DF7B-4829-AA3B-EE4F90ED5961}\LocalServer32]
-@="C:\\SPF\\spf375.exe C:\\SPF\\~AC\\LIB\\win\\com\\samples\\com-sample2.f"
+@="C:\\SPF\\spf376.exe C:\\SPF\\~AC\\LIB\\win\\com\\samples\\com-sample2.f"
 
 [HKEY_CLASSES_ROOT\CLSID\{C6DFBA32-DF7B-4829-AA3B-EE4F90ED5961}\ProgID]
 @="SPF.Test.1"
