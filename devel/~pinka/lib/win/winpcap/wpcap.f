@@ -1,5 +1,13 @@
 \ 09.Aug.2004 ruv  (based on test.f by ac)
-\ $id$
+\ $Id: devel/~pinka/lib/win/winpcap/wpcap.f,v since-4151768 2004/08/16 02:40:18 ruv Exp $
+
+( Модуль обертки wpcap.dll,
+  для работы требуется драйвер WinPcap [http://winpcap.polito.it/]
+
+  Значения имен слов следует понимать в контексте WinPcap.
+  Предполагается, что модуль будет подключаться
+  в отдельный словарь при возможности разночтений.
+)
 
 REQUIRE {            lib/ext/locals.f
 
