@@ -123,5 +123,6 @@
 \ Добавить семантику выполнения текущего определения в текущее определение.
 \ Неоднозначная ситуация возникает, если RECURSE используется после DOES>.
   ?COMP
-  LATEST NAME> _COMPILE,
+  LAST-NON  DUP 0=
+  IF DROP  LATEST NAME>  THEN _COMPILE,
 ; IMMEDIATE
