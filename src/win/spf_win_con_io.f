@@ -73,19 +73,14 @@ VECT TYPE
   TYPE
 ;
 
-USER NumberOfConsoleInputEvents
-
 : EKEY? ( -- flag ) \ 93 FACILITY EXT
 \ Если клавиатурное событие доступно, вернуть "истина". Иначе "ложь".
 \ Событие должно быть возвращено следующим выполнением EKEY.
 \ После того как EKEY? возвратило значение "истина", следующие выполнения
 \ EKEY? до выполнения KEY, KEY? или EKEY также возвращают "истину",
 \ относящуюся к тому же событию.
-  NumberOfConsoleInputEvents H-STDIN
-  GetNumberOfConsoleInputEvents DROP
-  NumberOfConsoleInputEvents @
+  0 >R RP@ H-STDIN GetNumberOfConsoleInputEvents DROP R>
 ;
-
 
 CREATE INPUT_RECORD ( /INPUT_RECORD) 20 2 * ALLOT
 
