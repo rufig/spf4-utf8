@@ -1,5 +1,6 @@
 ( 12.10.1999 Черезов А. )
 ( модификация 25.12.2000 )
+( модификация 01.04.2001 для SPF4 )
 
 ( Простое расширение СП-Форта операциями над динамическими
   строками произвольной длины. Эти процедуры сделаны в стиле
@@ -324,7 +325,7 @@ DECIMAL
   IF "" -> s s STR! s STR@ STR@LOCAL EXIT THEN \ весь литерал на одной строке
   \ иначе читаем построчно и ищем кавычку
   SOURCE-ID ?DUP
-  IF FILE-SIZE THROW D>S ELSE 10000 THEN
+  IF STREAM-FILE FILE-SIZE THROW D>S ELSE 10000 THEN
   DUP ALLOCATE THROW -> s
   s OVER ERASE
   s sAsize !
