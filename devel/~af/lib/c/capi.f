@@ -1,55 +1,64 @@
-\ $Id: devel/~af/lib/c/capi.f,v since-dd05032 2003/02/19 16:53:13 anfilat Exp $
-\ Andrey Filatkin, af@forth.org.ru
 \ Вызов внешних функций, экспортированных по c-правилам
 
 S" lib/ext/spf-asm-tmp.f" INCLUDED
-CODE _CAPI-CODE
-      LEA  EBP, -4 [EBP]
-      MOV  [EBP], EAX
 
-      POP  EBX
-      MOV  EAX, [EBX]
-      OR   EAX, EAX
-      JZ   SHORT @@3
-
-@@1:  MOV  ECX, 12 [EBX]
+CODE (CAPI-CALL) ( EAX - extern-addr, ECX - n -- x )
       OR   ECX, ECX
-      JZ   SHORT @@2
+      JZ   SHORT @@1
       LEA  EBX, [ECX*4]
       SUB  ESP, EBX
       MOV  EDX, EDI
       MOV  EDI, ESP
       MOV  ESI, EBP
       CLD
-      REP  MOVS DWORD
-      ADD  EBP, EBX
-      MOV  EDI, EDX
+      REP MOVS DWORD
+      MOV EDI, EDX
+      ADD EBP, EBX
       CALL EAX
       ADD  ESP, EBX
       RET
 
-@@2:  CALL EAX
+@@1:  CALL EAX
       RET
+END-CODE
 
-@@6:  4 ALIGN-NOP
-@@3:  MOV  EAX, 4 [EBX]
-      PUSH EAX
-      MOV  EAX, IMAGE-BASE 0x1034 +
-      CALL EAX
+CODE CAPI-CALL ( ... n extern-addr -- x )
+\ вызов внешней функции, экспортированной по c-правилам
+      MOV  ECX, [EBP]
+      LEA  EBP, 4 [EBP]
+      CALL ' (CAPI-CALL)
+      RET
+END-CODE
+
+CODE _CAPI-CODE
+      POP  EBX
+      MOV  -4 [EBP], EAX
+      MOV  EAX, [EBX]
       OR   EAX, EAX
-      JZ   SHORT @@4
+      LEA  EBP, -4 [EBP]
+      JNZ  SHORT @@1
+      MOV  EAX, EBX
+      CALL ' AO_INI
+      JZ  SHORT @@2
+      MOV [EBX], EAX
+@@1:  MOV  ECX, 12 [EBX]
+      JMP ' (CAPI-CALL)
+@@2:  RET
+END-CODE
 
-      MOV  ECX, 8 [EBX]
-      PUSH ECX
-      PUSH EAX
-      MOV  EAX, IMAGE-BASE 0x1038 +
-      CALL EAX
+CODE _CVAPI-CODE
+      POP  EBX
+      MOV  -4 [EBP], EAX
+      MOV  EAX, [EBX]
       OR   EAX, EAX
-      JZ   SHORT @@4
-      MOV  [EBX], EAX
-      JMP  SHORT @@1
-
-@@4:  RET
+      LEA  EBP, -4 [EBP]
+      JNZ  SHORT @@1
+      MOV  EAX, EBX
+      CALL ' AO_INI
+      JZ  SHORT @@2
+      MOV [EBX], EAX
+@@1:  JMP ' CAPI-CALL
+@@2:  RET
 END-CODE
 
 : CAPI: ( "ИмяПроцедуры" "ИмяБиблиотеки" n -- )
@@ -61,42 +70,23 @@ END-CODE
     помещаются на стек данных в порядке, обратном описанному
     в Си-вызове этой процедуры. Результат выполнения функции
     будет положен на стек.
-  )
+    2 CAPI: strstr msvcrt.dll
 
+    Z" s" Z" asdf" strstr
+  )
   >IN @  HEADER  >IN !
   ['] _CAPI-CODE COMPILE,
-  HERE >R
-  0 , \ address of winproc
-  0 , \ address of library name
-  0 , \ address of function name
-  , \ # of parameters
-  IS-TEMP-WL 0=
-  IF
-    HERE WINAPLINK @ , WINAPLINK ! ( связь )
-  THEN
-  HERE DUP R@ CELL+ CELL+ !
-  NextWord HERE SWAP DUP ALLOT MOVE 0 C, \ имя функции
-  HERE DUP R> CELL+ !
-  NextWord HERE SWAP DUP ALLOT MOVE 0 C, \ имя библиотеки
-  LoadLibraryA DUP 0= IF -2009 THROW THEN \ ABORT" Library not found"
-  GetProcAddress 0= IF -2010 THROW THEN \ ABORT" Procedure not found"
+  __WIN:
 ;
 
-CODE CAPI-CALL ( ... n extern-addr -- x )
-\ вызов внешней функции, экспортированной по c-правилам
-      MOV  EBX, [EBP]
-      LEA  EBP, 4 [EBP]
-      MOV  EDX, EDI
-      MOV  ECX, EBX
-      LEA  EBX, [EBX*4]
-      SUB  ESP, EBX
-      MOV  EDI, ESP
-      MOV  ESI, EBP
-      CLD
-      REP MOVS DWORD
-      MOV EDI, EDX
-      ADD EBP, EBX
-      CALL EAX
-      ADD  ESP, EBX
-      RET
-END-CODE
+: CVAPI: ( "ИмяПроцедуры" "ИмяБиблиотеки" -- )
+\ Для функций с переменным числом параметров
+\ При вызове после параметров надо указать их число
+\ CVAPI: sprintf msvcrt.dll
+
+\ 50 ALLOCATE THROW VALUE buf
+\ 10 Z" %d" buf 3 sprintf
+  >IN @  HEADER  >IN !
+  0 ['] _CVAPI-CODE COMPILE,
+  __WIN:
+;
