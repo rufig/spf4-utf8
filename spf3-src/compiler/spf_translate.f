@@ -192,6 +192,7 @@ VECT ?SLITERAL
 ;
 
 VECT PROCESS-ERR \ обработать ошибку трансляции (файла).
+' NOOP (TO) PROCESS-ERR
 
 : TranslateFlow  ( -- )
   ['] (TranslateFlow) CATCH DUP IF
