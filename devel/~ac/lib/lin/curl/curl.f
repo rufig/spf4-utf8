@@ -43,9 +43,12 @@ CURLOPT_FILE CONSTANT CURLOPT_WRITEDATA
 ;
 : GET-FILE ( addr u -- str )
   \ без прокси или с заданным в переменной окружения http_proxy
-  S" " GET-FILE-VIAPROXY
+  2DUP FILE ?DUP
+  IF 2SWAP 2DROP OVER >R sALLOT R> FREE THROW
+  ELSE DROP S" " GET-FILE-VIAPROXY THEN
 ;
 
+PREVIOUS
 \EOF
 : TEST
   S" http://xmlsearch.yandex.ru/xmlsearch?query=sp-forth" GET-FILE STYPE
