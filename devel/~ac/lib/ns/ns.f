@@ -74,7 +74,7 @@ REQUIRE NOTFOUND  ~ac/lib/ns/notfound.f
 \ Создать заголовок нового определения способом, зависящим от
 \ текущего словаря компиляции.
   GET-CURRENT CLASS@ DUP 0= SWAP FORTH-WORDLIST = OR
-  IF SHEADER1
+  IF [ ' SHEADER BEHAVIOUR COMPILE, ]
   ELSE GET-CURRENT S" SHEADER" INVOKE THEN
 ;
 ' SHEADER-V TO SHEADER
