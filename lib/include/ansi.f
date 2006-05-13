@@ -16,6 +16,7 @@ REQUIRE [IF]         lib/include/tools.f
 REQUIRE SAVE-INPUT   lib/include/core-ext.f
 REQUIRE RENAME-FILE  devel/~pinka/lib/FileExt.f
 REQUIRE D0<          lib/include/double.f
+REQUIRE ANSI-FILE    lib/include/ansi-file.f
 
 WARNING @  0 WARNING !
 
