@@ -3,7 +3,7 @@
 \ $Id: devel/~ygrek/lib/far/details.f,v since-59524a6 2006/05/13 11:47:49 ygrekheretix Exp $
 
 : ThisItem -id@ Items. get ;
-VAR TFarDialogItem ThisItem
+AUS TFarDialogItem ThisItem
 
 : send-to-dialog ( param2 param1 Msg hDlg -- result) FARAPI. SendDlgMessage @ API-CALL ;
 : send ( param2 param1 msg win -- result) -hdlg@ send-to-dialog ;
