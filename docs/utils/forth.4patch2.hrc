@@ -1,9 +1,6 @@
-<?xml version="1.0" encoding='UTF-8'?>
-<!DOCTYPE hrc PUBLIC "-//Cail Lomecb//DTD Colorer HRC take5//EN"
-  "http://colorer.sf.net/2003/hrc.dtd">
-<hrc version="take5" xmlns="http://colorer.sf.net/2003/hrc"
-     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-     xsi:schemaLocation="http://colorer.sf.net/2003/hrc http://colorer.sf.net/2003/hrc.xsd">
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hrc SYSTEM "../hrc.dtd">
+<?xml-stylesheet type="text/xsl" href="../hrc.xsl"?>
 <!--
    Forth Syntax
 With Help of
@@ -11,30 +8,32 @@ With Help of
    Loktev Nikola <loktev@niisi.msk.ru> based on P-forth
    Remake by Dmitry Yakimov
    cail: add new worddiv parameter
-   Andrey Filatkin - remake for colorer take5
+   Andrey Filatkin - remake for colorer4ever_patch2
+   ygrek: + float wordset
 -->
-   <type name="forth">
+<hrc>
 
-      <import type="def"/>
+<define name="forString"   value="dString"/>
+<define name="forComment"  value="dComment"/>
+<define name="forWord"     value="dKeyword"/>
+<define name="forResWord"  value="dLabel"/>
+<define name="forNumb"     value="dNumber"/>
+<define name="forWordDefinition"  value="dOperator"/>
 
-      <region name="forString"   parent="String"/>
-      <region name="forComment"  parent="Comment"/>
-      <region name="forWord"     parent="Keyword"/>
-      <region name="forResWord"  parent="Label"/>
-      <region name="forNumb"     parent="Number"/>
-      <region name="forWordDefinition"  parent="Identifier"/>
+<scheme name="str2">
+</scheme>
 
 <scheme name="Forthint">
 
    <!-- comments -->
    <regexp match="/(\s|^)\\((\s.*$)|$)/" region="forComment"/>
-   <block start="/(\s|^)\((\s|$)/" end="/\)/" scheme="Comment" region="forComment"/>
-   <block start="/(\s|^)\(\*(\s|$)/" end="/(\s|^)\*\)\M(\s|$)/" scheme="Comment" region="forComment"/>
+   <block start="/(\s|^)\((\s|$)/" end="/\)/" scheme="comment" region="forComment"/>
+   <block start="/(\s|^)\(\*(\s|$)/" end="/(\s|^)\*\)\M(\s|$)/" scheme="comment" region="forComment"/>
    <!-- strings -->
    <regexp match='/(\s|^)(\S+(\"\s))(.*?)(\")/' region2="forWord" region4="forString" region5="forWord"/>
-   <block start='/(\s|^)\"(\s|$)/' end='/\"/' scheme="Comment" region="forString" region00="forWord" region10="forWord"/>
+   <block start='/(\s|^)\"(\s|$)/' end='/\"/' scheme="str2" region="forString" region00="forWord" region10="forWord"/>
 
-   <keywords ignorecase="yes" worddiv="[\s]" region="forWord">
+   <keywords ignorecase="ignorecase" worddiv="/[\s]/" region="forWord">
      <word name="CLOSE-FILE"/>
      <word name="CREATE-FILE-SHARED"/>
      <word name="CREATE-FILE"/>
@@ -60,7 +59,7 @@ With Help of
      <word name="WRITE-LINE"/>
    </keywords>
 
-   <keywords ignorecase="yes" worddiv="[\s]" region="forWord">
+   <keywords ignorecase="ignorecase" worddiv="/[\s]/" region="forWord">
      <word name='0&lt;/'/>
      <word name='0&lt;>/'/>
      <word name='0='/>
@@ -97,7 +96,7 @@ With Help of
      <word name="#>"/>
    </keywords>
 
-   <keywords ignorecase="yes" worddiv="[\s]" region="forWord">
+   <keywords ignorecase="ignorecase" worddiv="/[\s]/" region="forWord">
      <word name="#S"/>
      <word name="#TIB"/>
      <word name="*/MOD"/>
@@ -113,7 +112,7 @@ With Help of
      <word name="W/O"/>
    </keywords>
 
-   <keywords ignorecase="yes" worddiv="[\s]" region="forWord">
+   <keywords ignorecase="ignorecase" worddiv="/[\s]/" region="ForWord">
       <word name="!"/>
       <word name=".S"/>
       <word name="#"/>
@@ -292,15 +291,54 @@ With Help of
       <word name="LTL"/>
    </keywords>
 
+   <!-- FLOAT -->
+   <keywords ignorecase="ignorecase" worddiv="/[\s]/" region="ForWord">
+      <word name="F!"/>
+      <word name="F*"/>
+      <word name="F+"/>
+      <word name="F."/>
+      <word name="F,"/>
+      <word name="F-"/>
+      <word name="F/"/>
+      <word name="F&lt;"/>
+      <word name="F="/>
+      <word name="F>"/>
+      <word name="F@"/>
+      <word name="FABORT"/>
+      <word name="FABS"/>
+      <word name="FALIGN"/>
+      <word name="FALIGNED"/>
+      <word name="FDEPTH"/>
+      <word name="FDROP"/>
+      <word name="FDUP"/>
+      <word name="FEXP"/>
+      <word name="FLN"/>
+      <word name="FLG"/>
+      <word name="FLITERAL"/>
+      <word name="FLOATS"/>
+      <word name="FMAX"/>
+      <word name="FMIN"/>
+      <word name="FNEGATE"/>
+      <word name="FSWAP"/>
+   </keywords>
+
+
    <!-- numbers -->
-   <regexp match="/(\s|^)\m(0x)?[\da-fA-F]+L?\M(\s|$)/" region="forNumb"/>
-   <regexp match="/\b[0-9]+\b/" region="forNumb"/>
 
-   <regexp match="/(TO|AT)\s+(\S+)/" region1="forResWord" region2="forWord"/>
+   <!-- hexadecimal -->
+   <regexp match="/(\s|^)\m0x[\da-fA-F]+L?\M(\s|$)/" region="forNumb"/>
 
-   <block start="/(\s|^)\m(\(\()\s+(\S+)\M(\s|$)/"  end="/(\s|^)(\)|\(\))\M(\s|$)/"
+   <!-- decimal -->
+   <regexp match="/(\s|^)\m-?\d+\M(\s|$)/" region="forNumb"/>
+
+   <!-- float -->
+   <regexp match="/(\s|^)\m-?\d?\.?\d+[eE]((-\d)?\d*)?\M(\s|$)/" region="forNumb"/>
+
+   <regexp match="/(\s|^)(FTO|TO|AT)\s+(\S+)/" region1="forResWord" region2="forWord"/>
+
+   <!--block start="/(\s|^)\m(\(\()\s+(\S+)\M(\s|$)/"  end="/(\s|^)(\)|\(\))\M(\s|$)/"
        scheme="Forthint" region10="forResWord"
-       region02="forResWord" region03="forWord"/>
+       region02="forResWord" region03="forWord"/-->
 </scheme>
 
 <scheme name="forthcomp">
@@ -313,17 +351,17 @@ With Help of
    <regexp match="/(\s|^)(\[COMPILE\])\s+(\S+)/" region2="forResWord" region3="forWord"/>
 
    <!-- Immediate -->
-   <block start="/(\s|^)\m\[\M(\s|$)/" end="/(\s|^)(\]|\;)\M(\s|$)/" scheme="forth" region="Insertion" region00="forResWord" region10="forResWord"/>
+   <block start="/(\s|^)\m\[\M(\s|$)/" end="/(\s|^)(\]|\;)\M(\s|$)/" scheme="Forth" region="dRow" region00="forResWord" region10="forResWord"/>
 
    <!-- LNM: Local variables -->
-   <regexp match="/(\s|^)(\{\s+)([^\|\\].*?\s+)?((\||\\)\s+(.*?\s+))?((\-\-)\s+(.*?\s+))?(\})/"
-           region2="Symbol" region3="Parameter" region5="Symbol" region6="Var"
-           region8="Symbol" region9="Comment" region0="Symbol"/>
+   <regexp match="/(\s|^)(\{\s)([^\|\\].*?\s+)?((\||\\)\s+(.*?)\s+)?((\-\-)\s+(.*?)\s+)?(\})/"
+           region2="dSymbol2" region3="dParam2" region5="dSymbol2" region6="dVar2" region7="dVar2" region8="dSymbol2" region9="dComment" regiona="dSymbol2"/>
 
-   <keywords ignorecase="yes" worddiv="[\s]" region="forResWord">
+   <keywords ignorecase="ignorecase" worddiv="/[\s]/" region="forResWord">
       <word name="OF"/>
       <word name="ENDOF"/>
       <word name="CASE"/>
+      <word name="END-CASE"/>
       <word name="ENDCASE"/>
       <word name="IF"/>
       <word name="ELSE"/>
@@ -348,7 +386,7 @@ With Help of
       <word name="}}"/>
    </keywords>
 
-   <keywords ignorecase="yes" worddiv="[\s]" region="forWord">
+   <keywords ignorecase="ignorecase" worddiv="/[\s]/" region="ForWord">
       <word name=":"/>
       <word name="'"/>
       <word name="..."/>
@@ -360,37 +398,37 @@ With Help of
       <word name="VOCABULARY"/>
       <word name="VECT"/>
       <word name="VALUE"/>
+      <word name="FVALUE"/>
       <word name="--"/>
       <word name="CODE"/>
       <word name="REQUIRE"/>
    </keywords>
 </scheme>
 
-<scheme name="forth">
+<scheme name="Forth">
    <inherit scheme="Forthint"/>
 
    <!-- def words -->
-   <block start="/(\s|^)\m(:|M:|\.\.:)\s+(\S+)\M(\s|$)/"  end="/(\s|^)(;|;\.\.)\M(\s|$)/"
-       scheme="forthcomp" region00="Function" region10="forWord"
+   <block start="/(\s|^)\m(:|M:|PROC:|\.\.:)\s+(\S+)\M(\s|$)/"  end="/(\s|^)(M;|PROC;|;|;\.\.)\M(\s|$)/"
+       scheme="forthcomp" region00="dFunction" region10="forWord"
        region02="forWord" region03="forWordDefinition"/>
    <block start="/(\s|^)\m(:NONAME|:M)\M(\s|$)/"  end="/(\s|^);\M(\s|$)/"
-       scheme="forthcomp" region00="Function" region10="forWord" region02="forWord"/>
-   <regexp match="/(\s|^)(WINAPI:)\s+(\S+)\s+(\S+)/" region="Function" region2="forWord" region3="forWordDefinition" region4="Path"/>
-   <regexp match="/(\s|^)(CREATE)\s+(\S+)/"          region="Function" region2="forWord" region3="forWordDefinition"/>
-   <regexp match="/(\s|^)(VARIABLE)\s+(\S+)/"        region="Function" region2="forWord" region3="forWordDefinition"/>
-   <regexp match="/(\s|^)(USER(-VALUE)?)\s+(\S+)/"   region="Function" region2="forWord" region4="forWordDefinition"/>
-   <regexp match="/(\s|^)(CONSTANT)\s+(\S+)/"        region="Function" region2="forWord" region3="forWordDefinition"/>
-   <regexp match="/(\s|^)(VOCABULARY)\s+(\S+)/"      region="Function" region2="forWord" region3="forWordDefinition"/>
-   <regexp match="/(\s|^)(VECT)\s+(\S+)/"            region="Function" region2="forWord" region3="forWordDefinition"/>
-   <regexp match="/(\s|^)(VALUE)\s+(\S+)/"           region="Function" region2="forWord" region3="forWordDefinition"/>
-   <regexp match="/(\s|^)(--)\s+(\S+)/"              region="Function" region2="forWord" region3="forWordDefinition"/>
-   <regexp match="/(\s|^)(CODE)\s+(\S+)/"            region="Function" region2="forWord" region3="forWordDefinition"/>
+       scheme="forthcomp" region00="dFunction" region10="forWord" region02="forWord"/>
+   <regexp match="/(\s|^)(WINAPI:)\s+(\S+)\s+(\S+)/" region="dFunction" region2="forWord" region3="forWordDefinition" region4="dPath"/>
+   <regexp match="/(\s|^)(CREATE)\s+(\S+)/"          region="dFunction" region2="forWord" region3="forWordDefinition"/>
+   <regexp match="/(\s|^)(VARIABLE)\s+(\S+)/"        region="dFunction" region2="forWord" region3="forWordDefinition"/>
+   <regexp match="/(\s|^)(USER(-VALUE)?)\s+(\S+)/"   region="dFunction" region2="forWord" region4="forWordDefinition"/>
+   <regexp match="/(\s|^)(CONSTANT)\s+(\S+)/"        region="dFunction" region2="forWord" region3="forWordDefinition"/>
+   <regexp match="/(\s|^)(VOCABULARY)\s+(\S+)/"      region="dFunction" region2="forWord" region3="forWordDefinition"/>
+   <regexp match="/(\s|^)(VECT)\s+(\S+)/"            region="dFunction" region2="forWord" region3="forWordDefinition"/>
+   <regexp match="/(\s|^)(F?VALUE)\s+(\S+)/"         region="dFunction" region2="forWord" region3="forWordDefinition"/>
+   <regexp match="/(\s|^)(--)\s+(\S+)/"              region="dFunction" region2="forWord" region3="forWordDefinition"/>
+   <regexp match="/(\s|^)(CODE)\s+(\S+)/"            region="dFunction" region2="forWord" region3="forWordDefinition"/>
 
-   <regexp match="/(\s|^)(REQUIRE)\s+(\S+)\s+(\S+)/"  region2="forWord" region3="forWord" region4="Path"/>
+   <regexp match="/(\s|^)(REQUIRE)\s+(\S+)\s+(\S+)/"  region2="forWord" region3="forWord" region4="dPath"/>
    <regexp match="/(\s|^)(CHAR)\s+(\S+)/" region2="forWord" region3="forString"/>
    <regexp match="/(\s|^)(\.\(\s)(.*?)(\))/" region2="forWord" region3="forString" region4="forWord"/>
-   <regexp match="/(')\s+(\S+)/"  region1="forResWord" region2="forWord"/>
-
+   <regexp match="/(\s|^)(')\s+(\S+)/"  region2="forResWord" region3="forWord"/>
 </scheme>
-</type>
+
 </hrc>
