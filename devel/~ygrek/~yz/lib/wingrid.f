@@ -1,3 +1,7 @@
+\ $Id: devel/~ygrek/~yz/lib/wingrid.f,v since-d452014 2006/10/06 20:23:06 ygreks Exp $
+\
+\ Выделено из WinLib
+\
 \ -----------------------------
 \ Сетки
 

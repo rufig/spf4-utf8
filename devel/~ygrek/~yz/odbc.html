@@ -59,7 +59,7 @@
 
 
 <DIV class=word>
-<u>ConnectSQL</u> <i>( S" datasource" S" login" S" password" fodbc -- ? )</i>
+<u>ConnectSQL</u> <i>( S" datasource" S" login" S" password" fodbc -- ior )</i>
 <br>
 
 Устанавливает соединение с конкретным источником данных. Если имя и пароль
@@ -269,31 +269,49 @@ var</i> создаст две переменных с именами <i>var</i> 
 <code>
 <pre>
 <kbd>Таблица в базе определена следующим образом:</kbd>
-<br>CREATE TABLE cats(
-<br>  name CHAR(20),
-<br>  year INT
-<br>);
-<br>
-<br><kbd>Распечатать ее значения можно примерно так:</kbd>
-<br>REQUIRE " ~yz/lib/common.f
-<br>0 VALUE db
-<br>: print-cats
-<br>  StartSQL 0= IF ." Не могу запустить ODBC" BYE THEN TO db
-<br>  S" catbase" S" admin" S" pussy" ConnectSQL
-<br>  0= IF ." Не могу подсоединиться к источнику данных CATBASE" BYE THEN
-<br>  " SELECT * FROM cats" db ExecuteSQL ?dberror
-<br>  BIND
-<br>    SQL_CHAR name
-<br>    SQL_INT  year
-<br>    BEGIN
-<br>      db NextRow
-<br>    WHILE
-<br>      ." Кот " name .ASCIIZ ." родился в " year . ." году" CR
-<br>    REPEAT
-<br>  BIND;
-<br>db StopSQL ;
+CREATE TABLE cats(
+  name CHAR(20),
+  year INT
+);
+
+<kbd>Распечатать ее значения можно примерно так:</kbd>
+REQUIRE " ~yz/lib/common.f
+REQUIRE StartSQL ~yz/lib/odbc.f  \ подключение библиотеки для работы с ОДБС модулем
+
+0 VALUE db   \ Здесь храним ИД соединения с базой
+
+: Print
+ \ Шаг 1. Подключаемся к ODBC
+  StartSQL 0= IF ." Ошибка подключения ODBC" BYE THEN TO db
+
+ \ Шаг 2. Устанавливаем подключение к конкетной БД.
+  S" CATBASE" S" login" S" password" db ConnectSQL
+  IF ." Не могу подсоединиться к источнику данных CATBASE" BYE THEN
+
+ \ Шаг 3. Отправляем запрос на сервер
+  " SELECT * FROM cats" db ExecuteSQL
+  SQL_OK? NOT IF ." Ошибка выполнения запроса" BYE THEN
+
+ \ Шаг 4. Обрабатываем полученные результаты
+  BIND
+    SQL_CHAR     name
+    SQL_INTEGER  year
+    BEGIN
+      db NextRow
+    WHILE
+      ." Кот " name .ASCIIZ ." родился в " year . ." году" CR
+    REPEAT
+  BIND;
+
+ \ Шаг 5. Кооректно заканчиваем работу с БД.
+  db StopSQL
+  ." Закончил обработку" CR
+;
+
+\ Запускаем на выполнение
+Print
+BYE
 </pre>
 </code>
 
 </html>
-

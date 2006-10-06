@@ -1,4 +1,4 @@
-\ WINLIB 1.10
+\ WINLIB 1.14.1
 
 \ $Id: devel/~ygrek/~yz/lib/wincc.f,v since-2181908 2005/12/28 19:28:48 ygrekheretix Exp $
 
