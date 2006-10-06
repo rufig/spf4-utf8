@@ -1,4 +1,4 @@
-\ WINLIB 1.14
+\ WINLIB 1.14.1
 
 \ $Id: devel/~ygrek/~yz/lib/winlib.f,v since-0600565 2005/12/28 19:20:12 ygrekheretix Exp $
 
