@@ -1,6 +1,8 @@
 \ Цикл FOR ... NEXT. Имеет только одну переменную цикла,
 \ которая от начального значения снижается к нулю и потом выходит
 
+REQUIRE /TEST ~profit/lib/testing.f
+
 : FOR POSTPONE >R <MARK ;  IMMEDIATE
 
 : NEXT  ?COMP  0x24 0x0CFF W, C,
@@ -14,7 +16,7 @@
 ;  IMMEDIATE
 DECIMAL
 
-\EOF
+/TEST
 : r 10 FOR R@ . NEXT ;
 
 REQUIRE SEE lib/ext/disasm.f
