@@ -1,5 +1,5 @@
 \ Запись файла на ФПаук-сервер на 400 часов
-REQUIRE [IF] ~mak/CompIF.f
+REQUIRE [IF] ~mak/CompIF1.f
 
 : SOURCE-ID SOURCE-ID  STREAM-FILE ;
 REQUIRE  FILE ~ac/lib/str3.f

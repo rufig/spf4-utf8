@@ -1,6 +1,6 @@
 .( Corporate multitask )
 
-REQUIRE [IF] ~mak/CompIF.f
+REQUIRE [IF] ~mak/CompIF1.f
 REQUIRE { ~mak/locals.f
 
 USER STATUS

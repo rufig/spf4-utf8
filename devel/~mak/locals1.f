@@ -102,7 +102,7 @@
   не рекомендуется.
 )
 
-REQUIRE [IF] ~mak/CompIF.f
+REQUIRE [IF] ~mak/CompIF1.f
 
 MODULE: vocLocalsSupport
 

@@ -1,4 +1,4 @@
-REQUIRE [IF] ~mak/CompIF.f
+REQUIRE [IF] ~mak/CompIF1.f
 REQUIRE [IFNDEF] ~nn/lib/ifdef.f
 
 [IFNDEF] /STRING : /STRING DUP >R - SWAP R> + SWAP ;
