@@ -5,7 +5,7 @@
   т д {812}105-92-03
   т р {812}552-47-64
 )
-REQUIRE [IF] ~mak/CompIF.f
+REQUIRE [IF] ~mak/CompIF1.f
 REQUIRE PLACE ~mak/place.f
 REQUIRE CASE  lib/ext/case.f
 

@@ -1,4 +1,4 @@
-REQUIRE [IF] ~mak/CompIF.f
+REQUIRE [IF] ~mak/CompIF1.f
 
 C" CS-DUP" FIND NIP 0=
 [IF] : CS-DUP 2DUP ;

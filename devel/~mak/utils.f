@@ -1,5 +1,5 @@
 
-REQUIRE [IF] ~mak/CompIF.f
+REQUIRE [IF] ~mak/CompIF1.f
 
 C" H." FIND NIP 0=
 [IF]

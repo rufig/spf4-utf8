@@ -1,4 +1,4 @@
-REQUIRE [IF] ~mak/CompIF.f
+REQUIRE [IF] ~mak/CompIF1.f
 
 C" I'" FIND NIP
 [IF]
