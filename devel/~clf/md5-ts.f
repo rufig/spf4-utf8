@@ -2,10 +2,9 @@
 \ ~ac
 
 REQUIRE [IF]   lib/include/tools.f
-REQUIRE MARKER ~clf/marker.f
 REQUIRE /STRING lib/include/string.f
-: D2* 2DUP D+ ;
-: D- DNEGATE D+ ;
+\ : D2* 2DUP D+ ;
+\ : D- DNEGATE D+ ;
 
 0 [IF]
 
@@ -43,7 +42,7 @@ JABARI ZAKIYA
 
 \ VERSIONS OF /STRING AND ANEW IF SYSTEM DOESN'T HAVE THEM
 \ : /STRING ( A N K - A+K N-K) ( OVER MIN) TUCK - >R CHARS + R> ;
-: ANEW  >IN @ BL WORD FIND IF EXECUTE ELSE DROP THEN >IN ! MARKER ;
+\ : ANEW  >IN @ BL WORD FIND IF EXECUTE ELSE DROP THEN >IN ! MARKER ;
 : SPLIT-AT-CHAR  ( A  N  CHAR  -  A  K  A+K  N-K)
   >R  2DUP
   BEGIN  DUP  WHILE  OVER  C@  R@  -
