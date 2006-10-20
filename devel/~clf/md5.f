@@ -1,8 +1,8 @@
 REQUIRE [IF]   lib/include/tools.f
-REQUIRE MARKER ~clf/marker.f
+REQUIRE MARKER lib/include/core-ext.f
 REQUIRE /STRING lib/include/string.f
-: D2* 2DUP D+ ;
-: D- DNEGATE D+ ;
+\ : D2* 2DUP D+ ;
+\ : D- DNEGATE D+ ;
 
 
 0 [IF]
