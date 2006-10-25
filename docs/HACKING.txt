@@ -5,7 +5,7 @@ CVS hierarchy explained
 
 ./devel         - contributed code
 ./docs          - documentation
-./docs/help     - fhlp files for lib/ext/help.f - interpreter embedded help system
+./docs/help     - source files for embedded help system, see ./lib/ext/help.f
 ./docs/install  - post-install utilities (4)
 ./docs/license  - legal information (1)
 ./docs/papers   - main documentation
