@@ -43,6 +43,7 @@ REQUIRE DateM>S ~ac/lib/win/date/date-int.f
 : SecUnRegVal  S" {SecUnRegVal}" ;
 : SecStartMenu S" {SecStartMenu}" ;
 : SecDesktop   S" {SecDesktop}" ;
+: SecAssociate S" {SecAssociate}" ;
 
 \ подготовить данные для NSIS
 : />\ ( addr u -- )
