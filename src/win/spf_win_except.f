@@ -1,3 +1,5 @@
+\ $Id: src/win/spf_win_except.f,v since-92ef031 2006/12/04 21:16:00 ygreks Exp $
+
 ( Обработка аппаратных исключений [деление на ноль, обращение
   по недопустимым адресам, и т.д.] - путем перевода в THROW.
   Copyright [C] 1992-1999 A.Cherezov ac@forth.org

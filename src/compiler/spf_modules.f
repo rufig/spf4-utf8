@@ -1,3 +1,5 @@
+\ $Id: src/compiler/spf_modules.f,v since-92ef031 2006/12/04 21:16:00 ygreks Exp $
+
 (  Working with forth modules
    Copyright [C] 2000 D.Yakimov day@forth.org.ru
 )

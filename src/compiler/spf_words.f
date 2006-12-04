@@ -1,3 +1,5 @@
+\ $Id: src/compiler/spf_words.f,v since-92ef031 2006/12/04 21:16:00 ygreks Exp $
+
 ( Печать списка слов словаря - WORDS.
   ОС-независимые определения.
   Copyright [C] 1992-1999 A.Cherezov ac@forth.org
