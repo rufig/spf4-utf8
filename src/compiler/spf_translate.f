@@ -1,3 +1,5 @@
+\ $Id: src/compiler/spf_translate.f,v since-92ef031 2006/12/04 21:16:00 ygreks Exp $
+
 ( Трансляция исходных текстов программ.
   ОС-независимые определения.
   Copyright [C] 1992-1999 A.Cherezov ac@forth.org

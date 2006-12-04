@@ -1,3 +1,5 @@
+\ $Id: src/win/spf_win_defwords.f,v since-92ef031 2006/12/04 21:16:00 ygreks Exp $
+
 ( Интерфейсы с Windows - определения в словаре импортируемых
   функций Windows и экспортируемых функций [callback, wndproc и т.п.]
   Windows-зависимые определения.

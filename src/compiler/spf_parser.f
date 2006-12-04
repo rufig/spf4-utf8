@@ -1,3 +1,5 @@
+\ $Id: src/compiler/spf_parser.f,v since-92ef031 2006/12/04 21:16:00 ygreks Exp $
+
 ( Парсер строки с исходным текстом программы на Форте.
   Copyright [C] 1992-1999 A.Cherezov ac@forth.org
   Сентябрь 1999: PARSE и SKIP преобразованы из CODE

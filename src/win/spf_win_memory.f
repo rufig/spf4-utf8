@@ -1,3 +1,5 @@
+\ $Id: src/win/spf_win_memory.f,v since-92ef031 2006/12/04 21:16:00 ygreks Exp $
+
 ( Управление памятью.
   Windows-зависимые слова.
   Copyright [C] 1992-1999 A.Cherezov ac@forth.org

@@ -1,3 +1,5 @@
+\ $Id: src/win/spf_win_mtask.f,v since-92ef031 2006/12/04 21:16:00 ygreks Exp $
+
 ( Многозадачность.
   Copyright [C] 1992-1999 A.Cherezov ac@forth.org
   Преобразование из 16-разрядного в 32-разрядный код - 1995-96гг
