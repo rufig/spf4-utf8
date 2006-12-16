@@ -35,13 +35,17 @@ CONTEXT @ widLocals !           ELSE
 widHere @ DP !  DEFINITIONS     THEN ; \ Если словарь уже создан, то возрашаем тамошний HERE и начинаем опять писать в него слова
 
 EXPORT
-
 : STATIC ( "name -- ) ?COMP
+HERE LAST @ NAME> =              \ еще ничего не компилировалось
+IF  0 , HERE LAST @ NAME>C !     \ пишем ячейку, сдвигаем поле кода
+ELSE                             \ шитый код уже есть, поэтому ячейку внедряем
 0 BRANCH, >MARK                  \ jmp HERE+ячейка , перескакиваем ячейку
 \ ALIGN                          \ дизассемблеру это может не понравится, хотя работать будет...
 0 ,                              \ сама ячейка, пишем ноль
 1 >RESOLVE                       \ ставим ссылку jmp на сюда
-HERE                             \ отмечаем HERE внутри определения
+THEN
+
+LAST @ HERE                      \ отмечаем HERE внутри определения, сохраняем LAST
 CURRENT @  WARNING @  WARNING 0! \ конфликты по именам игнорируем
 LOCAL-WORDLIST                   \ создаём или переходим во временный словарь локальных переменных
 CREATE IMMEDIATE                 \ создаём в временном словаре имя локальной переменной
@@ -49,7 +53,7 @@ WARNING !
 OVER CELL - ,                    \ присваиваем слову временного словаря ячейку
 HERE widHere !                   \ отмечаем HERE внутри словаря
 SET-CURRENT
-DP !                             \ возращаем HERE внутри определения
+DP ! LAST !                      \ возращаем HERE внутри определения, восстанавливаем LAST
 DOES> @ LIT, ; IMMEDIATE
 
 : LOCAL ( "name -- ) [COMPILE] STATIC
