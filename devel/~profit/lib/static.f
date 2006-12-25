@@ -4,6 +4,9 @@
 \ внизу) можно использовать как полностью bac4th-совместимые
 \ локальные переменные.
 
+\ При использовании в bac4th-словах, LOCAL надо размещать
+\ *после* PRO
+
 MODULE: static
 \ также определено в ~profit/lib/bac4th.f
 \ см. ~mlg/BacFORTH-88/BF-Diplom.html и/или
@@ -14,17 +17,19 @@ USER widLocals
 widLocals 0!
 
 USER widHere
+USER widCurrent
 
 : ADD-ORDER ( wid -- ) ALSO CONTEXT ! ;
 
 : END-STATIC widLocals @  IF \ Проверка на наличие локального словаря сделана на всякий пожарный (мало ли?)
-HERE PREVIOUS DEFINITIONS
+HERE PREVIOUS widCurrent @ SET-CURRENT \ Восстанавливаем стек словарей и CURRENT
 widLocals @ FREE-WORDLIST
 DP ! widLocals 0!         THEN ;
 
 : (;) ?COMP END-STATIC S" ;" EVAL-WORD ;
 
 : CREATE-LOCAL-WORDLIST ( -- )      \ Создаём словарь локальных переменных
+GET-CURRENT widCurrent !            \ Запоминаем CURRENT
 TEMP-WORDLIST ADD-ORDER DEFINITIONS \ Создаём временным словарь, делаем его текущим
 S" ;" CREATED IMMEDIATE             \ Вписываем в словарь слово ; которое будет заканчивать работу лок. переменных
 DOES> DROP (;) ;
