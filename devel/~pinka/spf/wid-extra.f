@@ -3,12 +3,16 @@
   с целью их расширения. Код вынесен из quick-swl3.f
 
   Слово WID-EXTRA [ wid -- addr ] дает свободую ячейку для использования.
-  Модуль расширения, использующий эту ячейку для своих нужд,
-  должен переопределить слово WID-EXTRA
-  с тем, чтобы оно продолжало давать свободную ячейку.
+  Каждый модуль расширения, который берет эту ячейку для своих нужд,
+  должен переопределить слово WID-EXTRA с тем, чтобы оно продолжало
+  давать свободную ячейку.
 
   Модуль предоставляет цепочку AT-WORDLIST-CREATING [ wid -- wid ]
   вызываемую при создании нового списка слов.
+
+  Использует ячейку "класс словаря" в заголовке словаря для расширения заголовка,
+  и переопределяет CLASS! и CLASS@
+  [ т.к. предназначение их старой ячейки в заголовке переназначено ;]
 )
 
 REQUIRE [UNDEFINED] lib/include/tools.f
@@ -21,12 +25,12 @@ MODULE: WidExtraSupport
 
 Require ENUM-VOCS enum-vocs.f
 
-2 CELLS CONSTANT /THIS-EXTR   \ [ free cell | voc class ]
+4 CELLS CONSTANT /THIS-EXTR   \ [ hash-table | storage-id | voc class | free cell ]
 
 : MAKE-EXTR ( wid -- )
   HERE DUP /THIS-EXTR DUP ALLOT ERASE
   ( wid here )
-  OVER CLASS@ OVER CELL+ !
+  OVER CLASS@ OVER CELL+ CELL+ !
   SWAP CLASS!
 ;
 : MAKE-EXTR2 ( wid -- ) \ не используется; на случай словарей, созданных минуя слово WORDLIST
@@ -38,15 +42,24 @@ Require ENUM-VOCS enum-vocs.f
 EXPORT
 
 : WID-EXTRA ( wid -- a )  \ будет свободная для других расширений ячейка
-  [ 3 CELLS ] LITERAL + \ an old "class of vocabulary" cell
-  @
+  3 CELLS + \ an old "class of vocabulary" cell
+  @  3 CELLS +  \ оптимизатор тут все правильно сделает :)
 ;
 
 DEFINITIONS
 
 : WID-CLASSA ( wid -- a )
-  WID-EXTRA CELL+
+  WID-EXTRA CELL-
 ;
+
+: WID-STORAGEA ( wid -- a )
+  WID-EXTRA CELL- CELL-
+;
+
+: WID-CACHEA ( wid -- a )
+  WID-EXTRA 3 CELLS -  \ и тут оптимизатор все правильно сделает :)
+;
+
 
 EXPORT
 
@@ -80,6 +93,12 @@ WARNING !
 
 ' WORDLIST SWAP REPLACE-WORD
 
+: TEMP-WORDLIST ( -- wid )
+  GET-CURRENT >R
+  TEMP-WORDLIST DUP SET-CURRENT DUP MAKE-EXTR ( wid ) AT-WORDLIST-CREATING ( wid )
+  R> SET-CURRENT
+;
+
 \ : VOCABULARY
 \   VOCABULARY  VOC-LIST @ CELL+
 \   DUP MAKE-EXTR AT-WORDLIST-CREATING DROP
@@ -101,6 +120,8 @@ WARNING !
 
 
 ' MAKE-EXTR ENUM-VOCS \ фикс существующих словарей (!!!)
+
+Include enum-vocs.f \ переопределение на новый CLASS@
 
 ;MODULE
 
