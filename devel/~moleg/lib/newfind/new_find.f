@@ -48,13 +48,13 @@ S" tools.f" INCLUDED  \ можно убрать, но тогда нужно уб
 \ на выходе в случае неуспеха строка и false
 \           в случае успеха исполнимый адрес слова и два флага
 \           immediate и true
-: sfindin ( widn ... widb wida #  asc # --> asc # false | xt imm_flag true )
+: sfindin ( vidn ... vidb wida #  asc # --> asc # false | xt imm_flag true )
           ROT BEGIN DUP WHILE 1- >R  \ кол-во словарей для просмотра на R
                     ROT search-wordlist 0= WHILE \ лучше бы WHILENOT
                     R>
                REPEAT
                  R> -ROT 2>R nDROP 2R> TRUE
-		 \ немного чудес на стеках 8) но тут иначе никак.
+                 \ немного чудес на стеках 8) но тут иначе никак.
               THEN ;
 \ sfindin сделан именно для того, чтобы иметь возможность искать в коллекциях
 \ словарей, а не только в контексте.
@@ -74,7 +74,7 @@ S" tools.f" INCLUDED  \ можно убрать, но тогда нужно уб
 
 \ найти слово, если операция успешна скомпилировать его адрес в текущее
 \ собираемое определение.
-: ['] ( | name --> )
+: ['] ( name | --> )
       ?COMP ' LIT,
       ; IMMEDIATE
 
