@@ -181,7 +181,7 @@ eng-delimiter S: CR ." eng section start is missed!" ABORT ; IMMEDIATE
 
                    EXIT
            THEN RDROP RDROP
-           ." √" ;
+           ." ы" ;
 
 \ есть ли изменения на стеке?
 : ?violations ( --> )
