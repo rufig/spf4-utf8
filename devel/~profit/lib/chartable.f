@@ -25,7 +25,7 @@ MODULE: chartable
 VARIABLE /символ
 EXPORT
 
-: символ ( -- c ) /символ @ ;
+: символ ( -- c ) /символ @ ; \ выдаёт текущий символ
 
 ' NOOP CONSTANT отдыхают
 
