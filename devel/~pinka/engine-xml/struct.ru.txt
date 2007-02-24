@@ -101,29 +101,25 @@
        исходя из динамического контекста (т.е., точки подстановки, а не точки определения).
 
        <div1>
-         <xi:model name="B">it is a lexical scope...</xi:model>
-
-         <xi:include href="#A">
-           <xi:model name="A">some beyond text</xi:model>
-           <xi:include href="#A"/>
-           <p>тест бы вывелся, если бы не было доступных снаружи определений A</p>
-         </xi:include>
+         <xi:model name="B">(B1)</xi:model>
 
          <xi:model name="A">
-           <xi:model name="A">(inner div1)</xi:model>
-           <xi:include href="#A"/>
+           <xi:model name="A">(local A)</xi:model>
+           <xi:include href="#A"/><xi:include href="#B"/>
          </xi:model>
 
+         <xi:include href="#A" />
+
          <div2>
-           <xi:model name="B">it is a dynamic scope!</xi:model>
-           <xi:model name="A">(div2)<xi:include href="#A"/></xi:model>
+           <xi:model name="B">(B2)</xi:model>
+           <xi:model name="A">[<xi:include href="#A"/>]</xi:model>
 
            <xi:include href="#A"/>
          </div2>
 
        </div1>
 
-       Дает: <div1>(inner div1)<div2>(div2)(inner div1)</div2></div1>
+       Дает: <div1>(local A)(B1)<div2>[(local A)(B2)]</div2></div1>
        См. также пример struct-test.xml
 
 
@@ -170,7 +166,7 @@
   обрамлять в тег xi:fallback, как в XInclude ?
 
   Стоит ли вместо решетки в href (признака локального имени), использовать
-  другой отдельный атрибут для задания локального имени?
+  другой, отдельный атрибут для задания локального имени?
 
 
 \ $Id: devel/~pinka/engine-xml/struct.ru.txt,v since-c4bf920 2007/02/19 17:13:57 ruv Exp $
