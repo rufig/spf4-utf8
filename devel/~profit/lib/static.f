@@ -8,6 +8,7 @@
 \ При использовании в bac4th-словах, LOCAL надо размещать
 \ *после* PRO
 
+REQUIRE NOT ~profit/lib/logic.f
 REQUIRE /TEST ~profit/lib/testing.f
 
 MODULE: static
@@ -37,10 +38,10 @@ TEMP-WORDLIST ADD-ORDER DEFINITIONS \ Создаём временным слов
 S" ;" CREATED IMMEDIATE             \ Вписываем в словарь слово ; которое будет заканчивать работу лок. переменных
 DOES> DROP (;) ;
 
-: LOCAL-WORDLIST widLocals @ 0= IF     \ Переходим во временный словарь лок. переменных.
+: LOCAL-WORDLIST widLocals @ NOT IF     \ Переходим во временный словарь лок. переменных.
 CREATE-LOCAL-WORDLIST                  \ Если в первый раз, то он создаётся и устанавливается как текущий
-CONTEXT @ widLocals !           ELSE
-widHere @ DP !  DEFINITIONS     THEN ; \ Если словарь уже создан, то возрашаем тамошний HERE и начинаем опять писать в него слова
+CONTEXT @ widLocals !            ELSE
+widHere @ DP !  DEFINITIONS      THEN ; \ Если словарь уже создан, то возрашаем тамошний HERE и начинаем опять писать в него слова
 
 
 : STATIC=>
