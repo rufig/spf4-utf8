@@ -89,7 +89,6 @@ DROP
 
 : SJ@ 1+ DUP C@ C>S + 1+ ;
 
-
 : J_@
         DUP C@ F0
            AND 70 = IF   SJ@ ELSE
@@ -97,19 +96,16 @@ DROP
         DUP C@ E9 = IF    J@ ELSE
         DUP W@ F0FF
          AND 800F = IF 1+ J@ ELSE
-        HEX U. 1 ." J_@ ERR" 0 @ ABORT
+        HEX U. 1 ." J_@ ERR" ABORT
         THEN  THEN THEN THEN
 ;
 
 : SetJP ( -- )
-
- JP0 JpBuffSize + CELL- @  DUP DP @ - NEGATE 0x200 U<
- IF	DUP DUP
-	IF J_@
-	THEN
+ JP0 JpBuffSize + CELL- @  DUP
+ IF J_@
+ THEN
 \  DP @ UMIN
-	J-SET UMAX TO J-SET
- THEN DROP
+ J-SET UMAX TO J-SET
  JP0 JP1 JpBuffSize CELL- CMOVE>
  DP @ JP0 ! ;
 
@@ -130,6 +126,26 @@ DROP
 ;
 
 M\ VECT DTST
+
+\ \\\\\\\\\\
+
+[DEFINED] [TTO] \ CR .( TTO=) DUP .
+[IF]
+
+GET-CURRENT
+
+WORDLIST CONSTANT MACROOPT-WL
+
+\ запишем адрес имени словаря
+' MACROOPT-WL EXECUTE CELL+ ( name_addr )
+LAST @ SWAP !
+
+ALSO ' MACROOPT-WL EXECUTE CONTEXT ! DEFINITIONS
+TC-WL ALSO TC-IMM
+
+[THEN]
+
+\ \\\\\\\\\\\\
 
 : EVEN-EAX OFF-EAX
    IF      M\ 1000 DTST
@@ -190,6 +206,7 @@ M\ VECT DTST
    DUP          0588D <> IF \ LEA  EBX, X [EAX]
    DUP          0508D <> IF \ LEA  EDX, X [EAX]
    DUP          05089 <> IF \ MOV X [EAX], EDX
+   DUP          07589 <> IF \ MOV X [EAX], ESI
 
    DUP          0F8C1 <> IF \ SAR  EAX, # X
    DUP          0E0C1 <> IF \ SHL  EAX, # X
@@ -222,8 +239,10 @@ M\ VECT DTST
   DUP            028B <> IF \ MOV EAX, [EDX]
   DUP           0C78B <> IF \ MOV EAX,  EDI
   DUP           0F88B <> IF \ MOV EDI,  EAX
+  DUP           0F08B <> IF \ MOV ESI,  EAX
   DUP           0C88B <> IF \ MOV ECX , EAX
   DUP           0D18B <> IF \ MOV EDX , ECX
+  DUP           0C68B <> IF \ MOV EAX,  ESI
 \ 111X.X0XX  1101.00XX
   DUP 0E4FC AND 0E0D0 <> IF \  S(AH)(LR)  (ABCD)L | E(ABCD)X,  CL | 1
   DUP           0C0DD <> IF \ FFREE ST
@@ -904,6 +923,10 @@ TRUE ?~EAX !
         IF
   DUP 80B60F <>     \ MOVZX   EAX , BYTE PTR X [EAX]
         IF
+  DUP 40B70F <>     \ MOVZX   EAX , WORD PTR X [EAX]
+        IF
+  DUP 00B70F <>     \ MOVZX   EAX , WORD [EAX]
+        IF
   DUP 82448B <>     \ MOV     EAX , 4 [EDX] [EAX*4]
         IF
   DUP 24048B <>     \ MOV     EAX , [ESP]
@@ -994,6 +1017,16 @@ TRUE ?~EAX !
   DUP 80B60F =     \ MOVZX   EAX , BYTE PTR X [EAX]
         IF DROP
            88 OVER @ 2+ C!  CELL- TRUE EXIT
+        THEN
+
+  DUP 40B70F =     \ MOVZX   EAX , WORD PTR x [EAX]
+        IF DROP
+           48 OVER @ 2+ C!  CELL- TRUE EXIT
+        THEN
+
+  DUP 00B70F =     \ MOVZX   EAX , WORD PTR [EAX]
+        IF DROP
+           08 OVER @ 2+ C!  CELL- TRUE EXIT
         THEN
 
 \  DUP 24442B =        \ SUB     EAX , [ESP+4]
@@ -1204,6 +1237,16 @@ HEX  U. DUP @ @ U.  U. ." EAX>ECX0" ABORT
            89  OVER @ 2+ C!  CELL- FALSE EXIT
         THEN
 
+  DUP 40B70F =     \ MOVZX   EAX , WORD PTR x [EAX]
+        IF DROP
+           49 OVER @ 2+ C!  CELL-  FALSE EXIT
+        THEN
+
+  DUP 00B70F =     \ MOVZX   EAX , WORD PTR [EAX]
+        IF DROP
+           09 OVER @ 2+ C!  CELL- FALSE EXIT
+        THEN
+
   DUP 82448B =              \ MOV     EAX , 4 [EDX] [EAX*4]
         IF DROP
            8A4C OVER @ 1+ W!  CELL- FALSE EXIT
@@ -1396,6 +1439,8 @@ TRUE VALUE  ~BR-OPT
 ;
 M\  VARIABLE VPPP : PPPP DUP VPPP @ <> IF 0 @ THEN ;
 
+VECT FPOP
+
 : ?EAX=RULES ( ADDR  -- ADDR' FLAG )
 
    BEGIN  OP1 @ :-SET
@@ -1542,7 +1587,7 @@ OP1 @ W@  1089 XOR OR \	MOV     [EAX] , EDX
        OP2 @ W@ 558B XOR OR \ 567F5F 8B55F8		MOV     EDX , F8 [EBP]
        OP1 @ W@ 5089 XOR OR \ 567F62 895004		MOV     4 [EAX] , EDX
 \      OP0 @ W@ 458B XOR OR \ 567F65 8B45FC		MOV     EAX , FC [EBP]
-       OP4 @ 2+ C@ OP2 @ 2+ C@ XOR OR  \  X0=X2  \ ├╨╙┴╬
+       OP4 @ 2+ C@ OP2 @ 2+ C@ XOR OR  \  X0=X2  \ +¦L++
        0= IF  M\ 232 DTST
              OP2 OPexcise
              4889 OP1 @ W!  \ MOV     [EAX+4] , ECX
@@ -2029,7 +2074,7 @@ IF
          THEN
       OP5 @ J-SET  U< 0= IF   \ GOTO 5SET
       OP5 @ W@ C18B XOR    \ 581B4C 8BC1              MOV     EAX , ECX
-      OP4 @ W@ 840F XOR OR \ 581B4E 0F8400000000      JE      581B54  ( zz+14  )
+      OP4 @ W@ 840F XOR OR \ 581B4E 0F8400000000      JE      581B54  ( zz+14  )
       0= IF  M\ B0 DTST
              OP3 OPexcise
              FALSE M\ B1 DTST
@@ -2212,8 +2257,8 @@ OP1 @ W@ D02B XOR OR \ 5969A4 2BD0              SUB     EDX , EAX
 \ TRUE VALUE ?C-JMP
  FALSE VALUE ?C-JMP
 
-\ $ - єърч√трхЄ эр ЇЁруьхэЄ шёїюфэюую ЄхъёЄр, юяЄшьшчшЁєхь√щ
-\ фрээ√ь ьхЄюфюь
+\ $ - єърчvтрхЄ эр ЇЁруьхэЄ шёїюфэюую ЄхъёЄр, юяЄшьшчшЁєхьvщ
+\ фрээvь ьхЄюфюь
 
 : OPT-RULES  ( ADDR  -- ADDR' FLAG )
 
@@ -4098,7 +4143,7 @@ OS\ AND EC    = M_WL DROP 1+  REPEAT  \ IN|OUT  EAX AL, DX | DX, EAX EL
 
 : MACRO? INLINE? ;
 
-\  ╠└╩╨╬╧╬─╤╥└═╬┬┘╚╩
+\  ¦L¦¦+¦+-TTL=+T-L¦
 
 : +EBP DUP C@ C>S OFF-EBP + C,    1+ ;
 
@@ -4235,23 +4280,28 @@ OS\ AND EC = M_WL   1_,_STEP  REPEAT  \ IN|OUT  EAX AL, DX | DX, EAX EL
   HEX U. ." @COD, ERROR" ABORT
 ;
 
-: OPT_CLOSE
-   EVEN-EBP DP @ TO LAST-HERE ;
 
-:  OPT_INIT   ?SET -EVEN-EBP  ;
-
-: INLINE, ( CFA --  ) \ F7_ED
-  OPT_INIT
-  _INLINE,
- OPT_CLOSE ;
-
-: MACRO, INLINE, ;
 : XC_J
     J_COD FE AND 4 = IF EXIT THEN
     J_COD DUP 0x8 AND
     IF  3
     ELSE 5
     THEN  XOR TO J_COD ;
+
+[DEFINED] [TTO]
+[IF]
+PREVIOUS PREVIOUS SET-CURRENT
+[THEN]
+
+: OPT_CLOSE
+   EVEN-EBP DP @ TO LAST-HERE ;
+
+:  OPT_INIT   ?SET -EVEN-EBP  ;
+
+: INLINE, ( CFA --  )   OPT_INIT  _INLINE, OPT_CLOSE ;
+
+: MACRO, INLINE, ;
+
 
 :  ?BR-OPT-RULES ( cfa -- cfa' flag )
 \ ZZZZ IF ." z=" OP1 @ @ U. THEN
@@ -4672,6 +4722,8 @@ OP2 @ 2+ C@   XOR OR  \  (FALG &( X1=X ))
          M\ 1003 DTST
    THEN
 ;
+
+
 : ?BR-OPT
      BEGIN BEGIN  M\ -9 DTST
                  ?BR-OPT-RULES
@@ -4745,7 +4797,7 @@ OP2 @ 2+ C@   XOR OR  \  (FALG &( X1=X ))
 
 (  ['] DROP
   0xC00B W,    \ OR EAX, EAX
-  OPT?  IF -2 ALLOT   \ √°·Є°ЇЁб°а OR EAX, EAX
+  OPT?  IF -2 ALLOT   \ v°·Є°ЇЁб°а OR EAX, EAX
            OPT_INIT DP @ TO LAST-HERE
            ?BR-OPT
            DP @ TO LAST-HERE
