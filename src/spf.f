@@ -1,3 +1,7 @@
+\ $Id: src/spf.f,v since-27e9480 2007/03/30 18:11:32 ygreks Exp $
+
+418 CONSTANT SPF-KERNEL-VERSION
+
 WARNING 0! \ чтобы не было сообщений isn't unique
 
 : _FLIT-CODE10 ;
