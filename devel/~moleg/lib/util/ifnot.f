@@ -1,7 +1,9 @@
 \ 21-02-2007  конструкции, которых не хватает в СПФ
 
+REQUIRE ?: devel/~moleg/lib/util/ifcolon.f
+
 \ выдает смещение от текущего адреса до указанного.
-: atod ( addr --> disp )  HERE CELL+ - ;
+?: atod ( addr --> disp )  HERE CELL+ - ;
 
 \ ветвление по нулю
 : N?BRANCH, ( ? )
