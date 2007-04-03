@@ -3,12 +3,13 @@
 \ циклы DO LOOP для СПФ
 
 \ lib/ext/disasm.f
+REQUIRE ?: devel/~moleg/lib/util/ifcolon.f
 
 \ делает то же, что и ['] name COMPILE,
-: COMPILE ( --> )
-          ?COMP
-          ' LIT, ['] COMPILE, COMPILE,
-         ; IMMEDIATE
+?: COMPILE ( --> )
+           ?COMP
+           ' LIT, ['] COMPILE, COMPILE,
+          ; IMMEDIATE
 
 \ ---------------------------------------------------------------------------
 
@@ -72,7 +73,7 @@
 \ уровня вложения циклов перед выходом из определения по EXIT.
 : UNLOOP ( --> ) R> RDROP RDROP RDROP RDROP >R ;
 
-\ EOF -- тестовая секция -----------------------------------------------------
+\EOF -- тестовая секция -----------------------------------------------------
 
 DECIMAL CR
 
