@@ -1,21 +1,18 @@
-\ 26-03-2005  работа с теневыми регистрами
-\ 29-03-2005  теперь содержимое регистра обновляется не командой OUT,
-\             вместо этого выполняется слово указанное при создании тени.
-\             Этот трюк позволяет использовать, например многомерную
-\             адресацию или работу с памятью.
-\ 02-01-2007  теперь адаптирован для SPF4
+\ 26-03-2005 ~mOleg
+\ Copyright [C] 2006-2007 mOleg mininoleg@yahoo.com
+\ работа с теневыми регистрами
 
-0 CELL -- off_action
-  CELL -- off_value
-  CELL -- off_base
+ 0 CELL -- off_action
+   CELL -- off_value
+   CELL -- off_base
  CONSTANT shadow_rec
 
 \ создать теневой регистр для порта base инициировав значением n
-: Shadow ( Vect n Base --> )
+: Shadow ( Vect n Base / name --> )
          CREATE HERE shadow_rec ALLOT
-		    TUCK off_base !
-		    TUCK off_value !
-		         off_action !
+                    TUCK off_base !
+                    TUCK off_value !
+                         off_action !
          DOES> ;
 
 \ структура shadow хранит: [содержимое][адрес][вектор]
