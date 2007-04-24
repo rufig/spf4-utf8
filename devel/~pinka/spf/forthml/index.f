@@ -1,5 +1,6 @@
 \ 18.Feb.2007
-( Транслятор ForthML
+\ $Id: devel/~pinka/spf/forthml/index.f,v since-2f0f4c5 2007/04/24 13:41:32 ruv Exp $
+( Транслятор ForthML [как расширение к SPF4]
 
 Использование
   S" url-of.f.xml" EMBODY [ i*x c-addrz u -- j*x ]
@@ -48,14 +49,16 @@ Include ttext-index.auto.f \ в виде простейшего форт-тек�
 \ предоставляет T-PLAIN -- слово для трансляции текста,
 \ ядро для трансляции xml-дерева, переменные состояния M и STATE
 
+..: AT-PROCESS-STARTING _document-storage 0! ;.. \ для  model/trans/document-context.f.xml
+
 UNIX-LINES
-Include ~pinka/fml/forthml-core.f \ базоый набор слов (правил) ForthML
+Include ~pinka/fml/forthml-core.f \ базовый набор слов (правил) ForthML
 DOS-LINES
 
 `~pinka/fml/src/rules-common.f.xml FIND-FULLNAME EMBODY
 `~pinka/fml/src/rules-forth.f.xml  FIND-FULLNAME EMBODY
 
-TO ?C-JMP
+TO ?C-JMP  \ оставлять включенным нельзя, т.к. дает глюки местами
 
 EXPORT
 
