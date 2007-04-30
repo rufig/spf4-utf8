@@ -11,8 +11,8 @@ REQUIRE #N## ~ac/lib/win/date/date-int.f
 
 ' ANSI>OEM TO ANSI><OEM \ cp1251
 
-$Date: 2007/01/08 20:25:05 $ 2VALUE CVS-DATE
-$Revision: since-8ca6083 $ 2VALUE CVS-REVISION
+: CVS-DATE $Date: 2007/01/08 20:25:05 $ SLITERAL ;
+: CVS-REVISION $Revision: since-8ca6083 $ SLITERAL ;
 
 FALSE TO ?LOGSEND
 TRUE TO ?LOGSAY
