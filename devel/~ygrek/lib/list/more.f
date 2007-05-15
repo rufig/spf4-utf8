@@ -25,7 +25,7 @@ REQUIRE /TEST ~profit/lib/testing.f
 \ Поиск по списку
 \ В случае успеха (xt вернул -1) возвращается node1 на которой поиск был остановлен
 \ xt: ( node-car -- ? ) \ TRUE - stop scan, FALSE - continue
-: list-scan ( xt node -- node1 -1 | 0 )
+: list-find ( xt node -- node1 -1 | 0 0 )
    BEGIN
     DUP empty? 0=
    WHILE
@@ -33,7 +33,7 @@ REQUIRE /TEST ~profit/lib/testing.f
     2R@ car SWAP EXECUTE IF R> RDROP TRUE EXIT THEN
     2R> cdr
    REPEAT
-   2DROP FALSE ;
+   2DROP FALSE FALSE ;
 
 0 VALUE _list-map-xt
 
@@ -137,18 +137,17 @@ REQUIRE CREATE-VC ~profit/lib/bac4th-closures.f
 
 \ применить xt к "соответствующим" парам элементов списков node1 node2
 \ xt: ( node1i node2i -- )
-: map2 ( xt node1 node2 -- ) \ no clean stack
-   ROT >R
+: map2 { xt node1 node2 -- }
    BEGIN
-    DUP empty? 0=
+    node1 empty? 0=
    WHILE
-    OVER empty? 0=
+    node2 empty? 0=
    WHILE
-    2DUP R@ EXECUTE
-    cdr >R cdr R>
+    node1 node2 xt EXECUTE
+    node1 cdr -> node1
+    node2 cdr -> node2
    REPEAT
-   THEN
-   2DROP RDROP ;
+   THEN ;
 
 \ Проверка на равенство по значению
 : equal? ( node1 node2 -- ? )

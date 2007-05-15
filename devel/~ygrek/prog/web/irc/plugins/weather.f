@@ -63,8 +63,8 @@ MODULE: BOT-COMMANDS-HELP
 ]% VALUE short-cities
 
 : short-city ( a u -- a1 u1 )
-   LAMBDA{ car STR@ 2OVER COMPARE 0= } short-cities list-scan
-   IF car cdar STR@ 2SWAP 2DROP THEN ;
+   LAMBDA{ car STR@ 2OVER COMPARE 0= } short-cities list-find
+   IF car cdar STR@ 2SWAP 2DROP ELSE DROP THEN ;
 
 MODULE: BOT-COMMANDS
 
