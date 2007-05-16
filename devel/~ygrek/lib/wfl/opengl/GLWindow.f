@@ -11,6 +11,7 @@ NEEDS ~ygrek/lib/wfl/opengl/GLObject.f
 NEEDS ~ygrek/lib/joopengl/extra.f
 NEEDS ~ygrek/lib/data/opengl.f
 NEEDS ~day/common/clparam.f
+NEEDS ~ygrek/lib/neilbawd/mersenne.f
 
 : PrepareLight
 
@@ -31,25 +32,11 @@ NEEDS ~day/common/clparam.f
    GL_LIGHTING glEnable DROP \ Enable lighting in general
 ;
 
-NEEDS ~ygrek/lib/neilbawd/mersenne.f
-
-101 CONSTANT ID_ABOUT
-102 CONSTANT ID_CLOSE
-
 : M, ( addr u -- addr+4 )   OVER  ! CELL+ ;
 : MC, ( addr c -- addr+4 )  OVER C! 1+ ;
 : MW, ( addr c -- addr+4 )  OVER W! 2+ ;
 
-
-0 [IF]
-CFrameWindow SUBCLASS CGLFrameWindow
-
-init:
-     CS_OWNDC SUPER exStyle OR! \ это похоже не критично
-;
-
-;CLASS
-[THEN]
+\ -----------------------------------------------------------------------
 
 CFrameWindow SUBCLASS CGLWindow
 
@@ -58,8 +45,6 @@ CFrameWindow SUBCLASS CGLWindow
   VAR _width    \
   VAR _height   \ размеры GL окна
   CGLObjectList OBJ _scene      \ все обьекты для отрисовки
-
-\ : createClass S" WFL CGLFrameWindow" DROP ;
 
 init:
    600 _width ! 400 _height ! NULL _hDC ! NULL _hRC !

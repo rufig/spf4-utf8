@@ -16,6 +16,8 @@ NEEDS ~ygrek/lib/list/write.f
 NEEDS ~pinka/lib/lambda.f
 NEEDS ~ygrek/lib/hype/timer.f
 NEEDS ~ygrek/lib/hype/point.f
+NEEDS  ~day/wincons/wc.f
+S" ~ygrek/lib/data/opengl.const" ADD-CONST-VOC
 
 : float ( F: f -- D: f )
 [ 0x8D C, 0x6D C, 0xFC C,
@@ -24,9 +26,6 @@ NEEDS ~ygrek/lib/hype/point.f
   0xC3 C, ] ;
 
 : double ( F: f -- D: f1 f2 ) FLOAT>DATA SWAP ;
-
-NEEDS  ~day/wincons/wc.f
-S" ~ygrek/lib/data/opengl.const" ADD-CONST-VOC
 
 \ -----------------------------------------------------------------------
 
