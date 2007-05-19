@@ -1,6 +1,8 @@
 \ 18.Feb.2007 Sun 18:31
+\ $Id: devel/~pinka/spf/compiler/inlines.f,v since-dfd6860 2007/05/19 19:06:32 ruv Exp $
 \ see also src/compiler/spf_inline.f
 \ NON-OPT-WL contains five words: EXECUTE  ?DUP  R>  >R  RDROP
+
 
 REQUIRE BIND-NODE ~pinka/samples/2006/lib/plain-list.f
 REQUIRE AsQName   ~pinka/samples/2006/syntax/qname.f \ понятие однословных строк в виде `abc
@@ -41,3 +43,19 @@ VARIABLE h-compilers
 `RDROP   SFIND 0= THROW  DUP  ADVICE-COMPILER
 `R>      SFIND 0= THROW  DUP  ADVICE-COMPILER
 `>R      SFIND 0= THROW  DUP  ADVICE-COMPILER
+
+
+
+
+\ Для слов, чувствительных к уровню стека возвратов, нельзя делать хвостовую оптимизацию.
+\ Прописываю собственный компилятор для слова "2R>", чтобы генерить верный код
+\ для него даже при включенной хвостовой оптимизации.
+
+: COMPILE(2R>)
+  ?C-JMP >R FALSE TO ?C-JMP
+  ['] 2R> COMPILE,
+  HERE TO :-SET
+  R> TO ?C-JMP
+;
+
+' COMPILE(2R>) ' 2R> ADVICE-COMPILER
