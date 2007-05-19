@@ -334,12 +334,14 @@ matrix.
 
 WINAPI: GetTickCount KERNEL32.DLL
 
-\ 14 000 000 простых чисел в секунду на Celeron 1GHz
+10000000 VALUE #N
+
 : TEST
   GetTickCount DUP SGENRAND
-  10000000 DUP 0 DO
+  #N DUP 0 DO
    GENRAND DROP
   LOOP
-  SWAP GetTickCount - ABS / .
+  SWAP GetTickCount - ABS / . ." pseudorandom numbers in 1 ms"
 ;
 
+\ На Celeron 3.2 GHz - 5 000 000 псевдослучайных чисел в секунду
