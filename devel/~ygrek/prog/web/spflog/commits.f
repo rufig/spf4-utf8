@@ -2,8 +2,7 @@
 \ Коммиты в SPF CVS по авторам
 \ Файлы Spf*ChangeLog.xml тянутся из сети и кэшируются на диск, чтобы обновить результаты - удалите их
 
-\ ~ygrek/lib/script.f
-REQUIRE EXC-DUMP2 ~pinka/spf/exc-dump.f
+\ REQUIRE EXC-DUMP2 ~pinka/spf/exc-dump.f
 REQUIRE DateTime>Num ~ygrek/lib/spec/unixdate.f
 REQUIRE GET-FILE ~ac/lib/lin/curl/curl.f
 REQUIRE xml.children=> ~ygrek/lib/spec/rss.f
@@ -67,9 +66,9 @@ lst(
    TO stamp
    stamp Num>DateTime DateTime>PAD CR CR ." --------- Data since " TYPE
    LAMBDA{
-    DUP cdar STR@ CR CR ." ::: New commits in " TYPE
+    DUP cdar STR@ " {CRLF}{CRLF}::: New commits in {s}" >R
         car STR@ go cdr \ забываем "пустое" значение
-          DUP author-sum ."  = " .
+          DUP author-sum "  = {n}" R@ S+ R> STYPE
           DUP sort-by-num
           print-authors
    } l mapcar ;
