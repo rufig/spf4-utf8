@@ -130,6 +130,8 @@ init:
    tri :resize1
    tri :last :: CTri.:set1 ;
 
+: :norm-inc ( F: x y z D: n -- ) :nnth :: CGLPoint.:inc ;
+
 : :add-norm ( F: x y z -- )
    norm :resize1
    norm :last :: CGLPoint.:set ;
@@ -149,31 +151,44 @@ init:
 
    pa this pb :pvect ;
 
-: :set-tri-normales { t }
-   norm :size DUP 1+ DUP 1+ t :: CTri.:setn
+: :calc-tri-normales { t }
+   t :: CTri.v1@
+   t :: CTri.v2@
+   t :: CTri.v3@ t :: CTri.:setn
 
    t :: CTri.v1@ SUPER :vnth
    t :: CTri.v2@ SUPER :vnth
    t :: CTri.v3@ SUPER :vnth
-   (tri-norm) :add-norm
+   (tri-norm) t :: CTri.v1@ :norm-inc
 
    t :: CTri.v2@ SUPER :vnth
    t :: CTri.v3@ SUPER :vnth
    t :: CTri.v1@ SUPER :vnth
-   (tri-norm) :add-norm
+   (tri-norm) t :: CTri.v2@ :norm-inc
    \ norm :last :: CGLPoint.:get :add-norm
    \ norm :last :: CGLPoint.:get :add-norm
 
    t :: CTri.v3@ SUPER :vnth
    t :: CTri.v1@ SUPER :vnth
    t :: CTri.v2@ SUPER :vnth
-   (tri-norm) :add-norm
+   (tri-norm) t :: CTri.v3@ :norm-inc
 ;
 
 : :calculate-normales { | a }
+   tri :size norm :resize
+
+   norm :start -> a
+   norm :size 0 ?DO
+     0e 0e 0e a :: CGLPoint.:set
+     a norm :iterate -> a
+   LOOP
+
    tri :start -> a
    :faces 0 ?DO
-    a :set-tri-normales a tri :iterate -> a
+     a :calc-tri-normales
+     a tri :iterate -> a
+   LOOP
+
    LOOP
 ;
 
