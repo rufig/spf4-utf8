@@ -1,3 +1,4 @@
+\ $Id: devel/~ygrek/lib/testcase.f,v since-7bbc0b7 2007/05/30 16:05:56 ygreks Exp $
 \ 30.Dec.2006 taken from forthgui by ~day
 
 ( testcase.f day )
@@ -118,6 +119,8 @@ EXPORT
 
 ;MODULE
 
+\EOF \ Пример использования
+
 TESTCASES testcase.f
 
 \ examples
@@ -126,7 +129,7 @@ TESTCASES testcase.f
 : stest S" abc" ;
 
 (( test -> 1 1 )) \ good
-\ { test -> 1 0 } \ wrong
+\ (( test -> 1 0 )) \ wrong
 
 stest S" abc" TEST-ARRAY \ good
 \ stest S" abd" TEST-ARRAY \ wrong
