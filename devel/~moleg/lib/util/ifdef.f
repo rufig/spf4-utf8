@@ -15,6 +15,10 @@
 \ выполнить следующий за token код, если token найден в контексте
 : N?DEFINED ( / token --> ) ?WORD IF ELSE [COMPILE] \ THEN ; IMMEDIATE
 
+?DEFINED test{ \EOF
+
+test{  S" passed" TYPE }test
+
 \EOF -- sample --------------------------------------------------------------
 
 ?DEFINED A@  : A@ @ ; : A! ! ; : A, , ; : ADDR CELL ;
