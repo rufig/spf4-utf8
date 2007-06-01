@@ -3,10 +3,9 @@
 \ работа с числами двойной длинны
 
 \ для подключения лишь уникальных слов:
-REQUIRE ?:       devel/~moleg/lib/util/ifcolon.f
+REQUIRE ?DEFINED devel/~moleg/lib/util/ifdef.f
 REQUIRE COMPILE  devel/~moleg/lib/util/compile.f
-
-?: A@ @ ; ?: A! ! ;
+REQUIRE ADDR     devel/~moleg/lib/util/addr.f
 
 \ -- стековые манипуляции ----------------------------------------------------
 
@@ -76,5 +75,18 @@ REQUIRE COMPILE  devel/~moleg/lib/util/compile.f
             COMPILE DTOUVAL-CODE
             2 CELLS USER-ALLOT ;
 
+?DEFINED test{ \EOF -- тестовая секция ---------------------------------------
+
+test{ 1 DEPTH NIP
+       1 2 2DUP DVALUE sample sample D= 0= THROW
+       3 4 2DUP TO sample sample D= 0= THROW
+
+       USER-DVAL simple
+       4 5 2DUP TO simple  simple D= 0= THROW
+       6 7 2DUP DCONSTANT proba proba D= 0= THROW
+       7 8 2DUP DVARIABLE test test 2!  test 2@ D= 0= THROW
+      DEPTH <> THROW
+  S" passed" TYPE
+}test
 
 
