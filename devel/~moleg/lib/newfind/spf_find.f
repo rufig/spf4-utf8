@@ -2,6 +2,10 @@
 \ Copyright [C] 2006-2007 mOleg mininoleg@yahoo.com
 \ мое предложение для замены стандартного СПФовского sfind
 
+REQUIRE ?DEFINED devel/~moleg/lib/util/ifdef.f
+
+FALSE WARNING !
+
 \ на во-первых, написанный на форте, а во вторых
 \            немного иначе разбитый Sfind. оригинальный текст взят
 \            из версии 4.17
@@ -78,3 +82,11 @@ DECIMAL
 : FIND1 ( c-addr -- c-addr 0 | xt 1 | xt -1 ) \ 94 SEARCH
         DUP >R COUNT SFIND
         DUP 0= IF NIP NIP R> SWAP ELSE RDROP THEN ;
+
+TRUE WARNING !
+
+?DEFINED test{ \EOF -- тестовая секция ---------------------------------------
+
+test{ \ просто проверяем собирабельность кода
+  S" passed" TYPE
+}test
