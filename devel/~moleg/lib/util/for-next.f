@@ -17,11 +17,25 @@ REQUIRE controls devel/~moleg/lib/util/run.f
 \ иначе, продолжить выполнение программы со слова за NEXT
 : NEXT ( --> )
        ?COMP -3 controls +!
-       COMPILE R> 1 LIT, COMPILE - COMPILE DUP N?BRANCH, COMPILE DROP
+       COMPILE R> COMPILE DUP 1 LIT, COMPILE - COMPILE SWAP
+       N?BRANCH, COMPILE DROP
+       controls @ IFNOT [COMPILE] ;stop THEN ; IMMEDIATE
+
+\ аналогично NEXT позволяет создавать циклы со счетчиком,
+\ только счет ведется до достижения 1, а не 0
+: TILL ( --> )
+       ?COMP -3 controls +!
+       COMPILE R> 1 LIT, COMPILE - COMPILE DUP
+       N?BRANCH, COMPILE DROP
        controls @ IFNOT [COMPILE] ;stop THEN ; IMMEDIATE
 
 ?DEFINED test{ \EOF -- тестовая секция ---------------------------------------
 
-test{ 3 FOR R@ NEXT 1 <> THROW 2 <> THROW 3 <> THROW
+test{ 3 FOR R@ NEXT 0 <> THROW 1 <> THROW 2 <> THROW 3 <> THROW
+      3 FOR R@ TILL 1 <> THROW 2 <> THROW 3 <> THROW
    S" passed" TYPE
 }test
+
+\EOF пример использования:
+     10 FOR R@ . NEXT
+     должен выдать ряд чисел от 10 до 0
