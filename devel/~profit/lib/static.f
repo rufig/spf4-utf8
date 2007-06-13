@@ -1,8 +1,6 @@
-\ Статические переменные, хранящиеся непосредственно в шитом
-\ коде определения.
-\ В комбинации с словом B! или KEEP (слово LOCAL, см. пример
-\ внизу) можно использовать как полностью bac4th-совместимые
-\ локальные переменные.
+\ Статические переменные, хранящиеся непосредственно в шитом коде определения.
+\ В комбинации с словом B! или KEEP (слово LOCAL, см. пример внизу) можно
+\ использовать как полностью bac4th-совместимые локальные переменные.
 \ Описание и обсуждение: http://fforum.winglion.ru/viewtopic.php?t=409
 
 \ При использовании в bac4th-словах, LOCAL надо размещать
@@ -12,9 +10,11 @@
 
 \ TODO: Сделать запись значений переменных группами а не по одному
 
-REQUIRE KEEP ~profit/lib/bac4th.f
-REQUIRE NOT ~profit/lib/logic.f
 REQUIRE /TEST ~profit/lib/testing.f
+REQUIRE KEEP ~profit/lib/bac4th.f
+REQUIRE NEW-STORAGE ~pinka/spf/storage.f
+\ работает и без storage.f, но если он будет включён _позже_ -- будут проблемы
+REQUIRE NOT ~profit/lib/logic.f
 
 MODULE: static
 
@@ -26,7 +26,7 @@ USER widCurrent
 
 : ADD-ORDER ( wid -- ) ALSO CONTEXT ! ;
 
-: END-STATIC widLocals @  IF \ Проверка на наличие локального словаря сделана на всякий пожарный (мало ли?)
+: END-STATIC widLocals @  IF           \ Проверка на наличие локального словаря сделана на всякий пожарный (мало ли?)
 HERE PREVIOUS widCurrent @ SET-CURRENT \ Восстанавливаем стек словарей и CURRENT
 widLocals @ FREE-WORDLIST
 DP ! widLocals 0!         THEN ;
@@ -40,7 +40,7 @@ S" ;" CREATED IMMEDIATE             \ Вписываем в словарь сл�
 DOES> DROP (;) ;
 
 : LOCAL-WORDLIST widLocals @ NOT IF     \ Переходим во временный словарь лок. переменных.
-CREATE-LOCAL-WORDLIST                  \ Если в первый раз, то он создаётся и устанавливается как текущий
+CREATE-LOCAL-WORDLIST                   \ Если в первый раз, то он создаётся и устанавливается как текущий
 CONTEXT @ widLocals !            ELSE
 widHere @ DP !  DEFINITIONS      THEN ; \ Если словарь уже создан, то возрашаем тамошний HERE и начинаем опять писать в него слова
 
@@ -116,6 +116,7 @@ $> 2 previousValue .
 $> 3 previousValue .
 $> 10 previousValue .
 
+
 : fact ( n -- n! ) \ Не самый удачный пример, согласен.
 DUP 0=      IF     \ Но тем не менее показывает как сохраняются локальные
 DROP 1      ELSE   \ значения в статических переменных
@@ -155,3 +156,8 @@ s c !
 s c @ ;
 
 $> 1 3 sum .
+
+: rr LOCAL s
+10 s !
+s @ . ;
+CR CR rr
