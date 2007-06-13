@@ -778,7 +778,8 @@ INH UD1 UD1
         THEN ;
 
 : ENT  ( ADDR OP -- ADDR' )
-        .S" ENTER   " W@+ . ., COUNT H.>S ;
+       DROP
+        .S" ENTER   " W@+ H.>S ., COUNT H.>S ;
 
 : CIS   ( ADDR OP -- ADDR' )
         0x9A =
