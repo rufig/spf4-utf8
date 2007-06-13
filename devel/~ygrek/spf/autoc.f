@@ -7,6 +7,7 @@
 \ Очистить текущий ввод - Esc
 \ Навигация - Home, End, стрелки влево/вправо
 \ Удаление - Bksp, Del
+\ Вставка из буфера обмена - Ctrl-V, Shift-Ins
 \
 \ Просто подключите эту либу и всё.
 
@@ -25,6 +26,7 @@ REQUIRE InsertNodeEnd ~day/lib/staticlist.f
 REQUIRE FileLines=> ~ygrek/lib/filelines.f
 REQUIRE ATTACH-LINE-CATCH ~pinka/samples/2005/lib/append-file.f
 REQUIRE LAMBDA{ ~pinka/lib/lambda.f
+REQUIRE CBString ~day/lib/clipboard.f
 
 WINAPI: GetConsoleScreenBufferInfo KERNEL32.DLL
 
@@ -99,6 +101,13 @@ CREATE CONSOLE_SCREEN_BUFFER_INFO 22 ALLOT
    CDR-BY-NAME-START
    NIP NIP ;
 
+: insert-string { a u -- }
+    _addr _cursor + DUP u + _in _cursor - MOVE
+    a _addr _cursor + u MOVE
+    a FREE THROW
+    u _cursor + TO _cursor
+    u _in + TO _in ;
+
 : accept-ascii ( c -- )
    DUP 9 = \ tab
    IF
@@ -120,6 +129,11 @@ CREATE CONSOLE_SCREEN_BUFFER_INFO 22 ALLOT
 
    DUP 13 = IF
      0 TO in-history
+   THEN
+
+   DUP 22 = IF \ Ctrl-V
+     CBString insert-string
+     _in TO _last
    THEN
 
    DUP 27 = IF \ Esc - очистить ввод
@@ -177,6 +191,10 @@ CREATE CONSOLE_SCREEN_BUFFER_INFO 22 ALLOT
    THEN
    DUP 79 = IF \ End
      _in TO _cursor
+   THEN
+   DUP 82 = IF \ Shift-Ins
+     CBString insert-string
+     _in TO _last
    THEN
    DUP 83 = IF \ Delete
      0 TO in-history
