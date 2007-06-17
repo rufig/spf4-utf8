@@ -65,7 +65,7 @@ EXPORT
 : тоже-самое ( -- ) предпоследняя-реакция COMPILE, ; IMMEDIATE
 : меня ( -- ) LATEST COUNT SLIT, ; IMMEDIATE
 
-VARIABLE сигнал
+0 VALUE сигнал
 
 : таблица ( число-случаев "имя" -- )
 CREATE
@@ -73,7 +73,7 @@ DUP 1+ , \ кол-во случаев плюс один
 HERE TO текущее-состояние
 0 DO отдыхают , LOOP
 отдыхают , \ действие по-умолчанию, для случаев номера которых превышают кол-во состояний
-DOES> DUP сигнал ! DUP @ ROT MIN 1+ CELLS + @ EXECUTE ;
+DOES> DUP @ ROT MIN DUP TO сигнал 1+ CELLS + @ EXECUTE ;
 
 : состояние ( -- )
 CREATE
