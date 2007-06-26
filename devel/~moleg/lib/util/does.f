@@ -13,7 +13,10 @@ FALSE WARNING !
 : (DOES1) ( r: addr --> ) LATEST NAME> R> OVER - CFL - SWAP 1 + A! ;
 
 \ эта часть выполняется во время вызова кода за DOES> »
-: (DOES2) ( --> addr ) 2R> EXECUTE ;
+: (DOES2) ( --> addr )
+          2R> EXECUTE \ более быстрый вариант
+          \ 2R> >R    \ более портабельный вариант
+          ;
 
 \ во время компиляции связывает текст за DOES> с текущим определением   »
 \ используется в паре с CREATE : name CREATE data, DOES> ( --> 'data ) ;
