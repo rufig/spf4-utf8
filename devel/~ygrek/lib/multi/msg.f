@@ -1,13 +1,17 @@
 REQUIRE [IF] lib/include/tools.f
 REQUIRE STR@ ~ac/lib/str4.f
-REQUIRE CreateList ~day/lib/staticlist.f
 REQUIRE LAMBDA{ ~pinka/lib/lambda.f
 REQUIRE #define ~af/lib/c/define.f
 REQUIRE NEW-CS ~pinka/lib/multi/critical.f
 REQUIRE HEAP-ID! ~pinka/spf/mem.f
-
 \ REQUIRE EVALUATED-HEAP ~profit/lib/evaluated.f
 REQUIRE compiledCode ~profit/lib/bac4th-closures.f
+
+MODULE: multi
+
+REQUIRE CreateList ~day/lib/staticlist.f
+
+EXPORT
 
 0
 CELL -- .ti
@@ -155,3 +159,7 @@ WINAPI: OpenThread KERNEL32.DLL
 : size-list-of-lt ( -- n ) list-of-lt listSize ;
 : msgbox-size ( lt -- n ) .msgs @ ?DUP IF listSize ELSE 0 THEN ;
 : my-msgbox-size ( -- n ) current-lt msgbox-size ;
+
+;MODULE
+
+\EOF
