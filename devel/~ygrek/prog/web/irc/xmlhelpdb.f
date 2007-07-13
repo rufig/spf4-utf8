@@ -11,6 +11,8 @@ REQUIRE replace-str- ~pinka/samples/2005/lib/replace-str.f
 REQUIRE seq{ ~profit/lib/bac4th-sequence.f
 REQUIRE TYPE>STR ~ygrek/lib/typestr.f
 
+: DB_NAME S" spf.db3" ;
+
 : files=> ( a u depth --> a u )
   PRO
   ITERATE-FILES
@@ -28,30 +30,30 @@ REQUIRE TYPE>STR ~ygrek/lib/typestr.f
   PRO
   100 files=> 2DUP S" *.xml" LIKE ONTRUE CONT ;
 
-: DB_NAME S" spf.db3" ;
-
 : print ( a u db -- ) sql.pp=> CR DUP pp.data=> 2DUP TYPE 2 SPACES ;
 
 : value-quote DUP " '" " ''" replace-str- ;
 
 : find-name=> ( a u db -- )
    PRO
-   STATIC db db !
-   S>STR2 value-quote STR@
-   " SELECT word, params, file FROM DEVEL WHERE word LIKE '{s}' LIMIT 1"
-   DUP
-   STR@ db @ START{ sql.pp=> CONT }EMERGE
-   STRFREE ;
+   { db | s }
+   " {s}" value-quote -> s
+   s STR@ " SELECT word, params, file FROM DEVEL WHERE word LIKE '{s}' LIMIT 1"
+   DUP STR@ db START{ sql.pp=> CONT }EMERGE
+       STRFREE
+   s STRFREE ;
 
 : print-name ( a u -- )
    BACK db3_close TRACKING
    DB_NAME db3_open RESTB
    find-name=>
-   DUP pp.data
-   TYPE SPACE TYPE ."   \  defined in " TYPE ;
+   LAMBDA{
+    DUP pp.data
+    TYPE SPACE TYPE ."   \  defined in " TYPE
+   } CATCH DROP ;
 
 : get-info ( a u -- s )
-   ['] print-name TYPE>STR-CATCH IF NIP NIP THEN ;
+   ['] print-name TYPE>STR-CATCH IF STYPE 2DROP " Sorry, weird error.." THEN ;
 
 : sql
    BACK db3_close TRACKING
