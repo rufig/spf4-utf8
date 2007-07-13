@@ -10,6 +10,8 @@ REQUIRE $Revision: ~ygrek/lib/fun/kkv.f
 
 GET-TIME-ZONE
 
+MODULE: bot_plugin_rss
+
 : read-number ( a u -- stamp )
    R/O OPEN-FILE IF DROP 0 EXIT THEN
    >R
@@ -78,6 +80,11 @@ GET-TIME-ZONE
     2SWAP 2DUP read-number >R
     2OVER rss.items-newest DUP IF -ROT write-number ELSE DROP 2DROP THEN
     R>
+    \ CR ." Newest : "
+    \ 2DUP rss.items-newest Num>DateTime DateTime>PAD TYPE
+    \ 2SWAP read-number
+    \ CR ." Stamp : "
+    \ DUP Num>DateTime DateTime>PAD TYPE
     PRO
      START{
       rss.items-new=> DUP rss.item.timestamp ONTRUE \ не обяз. т.к. если stamp=0 то new не пропустит!
@@ -89,12 +96,8 @@ GET-TIME-ZONE
 : process-rss-forum
    process-and-stamp-rss=> DUP reply-rss ;
 
-: process-rss-general ( a u a1 u1 -- ) 2DROP 2DROP CR ." !WEDSRESD" ;
-
 : seconds 1000 * ;
 : minutes 60 * seconds ;
-
-: FREE-FILE IF FREE THROW ELSE DROP THEN ;
 
 0 VALUE rss-checker-lt
 0 VALUE rss-getter-lt
@@ -190,6 +193,10 @@ GET-TIME-ZONE
 
 : fforum-url S" http://fforum.winglion.ru/rss.php?c=10" ;
 
+EXPORT
+
+\ -----------------------------------------------------------------------
+
 ..: AT-CONNECT
   0 rss-checker ltcreate TO rss-checker-lt
   0 rss-getter ltcreate TO rss-getter-lt
@@ -226,7 +233,11 @@ S" http://my.opera.com/forth/xml/rss/blog" pack pack-au
 pack STR@ 0 lt ltsend
   ;..
 
+;MODULE
+
 $Revision: since-ba4f3b3 $ " -- RSS plugin {s} loaded." DUP STR@ ECHO STRFREE
+
+\ -----------------------------------------------------------------------
 
 \EOF
 

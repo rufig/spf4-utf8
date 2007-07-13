@@ -30,6 +30,8 @@ MODULE: BOT-COMMANDS-HELP
 
 ..: AT-CONNECT load-quotes ;..
 
-$Revision: since-ba4f3b3 $ " -- Quotes plugin {s} loaded." DUP STR@ ECHO STRFREE
+$Revision: since-ba4f3b3 $ " -- Quotes plugin {s} loaded." STYPE CR
 
-\ EOF
+\ -----------------------------------------------------------------------
+
+\EOF
