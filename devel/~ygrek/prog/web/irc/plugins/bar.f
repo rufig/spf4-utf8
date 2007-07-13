@@ -6,11 +6,7 @@ REQUIRE $Revision: ~ygrek/lib/fun/kkv.f
 REQUIRE lst( ~ygrek/lib/list/all.f
 REQUIRE GENRANDMAX ~ygrek/lib/neilbawd/mersenne.f
 
-MODULE: BOT-COMMANDS-HELP
-
-: !bar S" Try these commands : !pivo !vodka !voda !kokteil !vino !kofe !sok !koniak !shampanskoe !tea" S-REPLY ;
-
-;MODULE
+MODULE: bot_plugin_bar
 
 \ откуда вытаскивать
 lst(
@@ -270,6 +266,14 @@ CREATE (ACTION) 1 C, S" ACTION" S,
 
 : bar: ( n "name" ) CREATE , DOES> @ give-a-drink TRUE TO ?check ;
 
+EXPORT
+
+\ -----------------------------------------------------------------------
+
+MODULE: BOT-COMMANDS-HELP
+: !bar S" Try these commands : !pivo !vodka !voda !kokteil !vino !kofe !sok !koniak !shampanskoe !tea" S-REPLY ;
+;MODULE
+
 MODULE: BOT-COMMANDS
 
 bar.drink.pivo    bar: !pivo
@@ -337,8 +341,12 @@ bar.drink.tea     bar: !tea
 : !чаек !barnone ;
 : !бухло !barnone ;
 
-;MODULE
+;MODULE \ BOT-COMMANDS
 
-$Revision: since-39fea15 $ " -- Bar plugin {s} loaded." DUP STR@ ECHO STRFREE
+;MODULE \ bot_plugin_bar
+
+$Revision: since-39fea15 $ " -- Bar plugin {s} loaded." STYPE CR
+
+\ -----------------------------------------------------------------------
 
 \ EOF
