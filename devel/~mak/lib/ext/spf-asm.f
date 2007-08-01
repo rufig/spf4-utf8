@@ -1,5 +1,5 @@
 
-~mak/Win32For/src/486asm.f
+ ~mak/Win32For/src/486asm.f
 
 ( FORTH HEADER CREATION WORDS )
 ALSO ASSEMBLER ALSO ASM-HIDDEN
