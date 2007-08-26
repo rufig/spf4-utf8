@@ -1,7 +1,7 @@
 \ $Id: devel/~ac/lib/lin/curl/curlopt.f,v since-0b934d1 2007/08/25 20:26:07 spf Exp $
 \ libcurl options
 
-REQUIRE CURL-SETOPT ~ac/lib/lin/curl.f
+REQUIRE CURL-SETOPT ~ac/lib/lin/curl/curl.f
 REQUIRE LAMBDA{ ~pinka/lib/lambda.f
 REQUIRE list? ~ygrek/lib/list/ext.f
 REQUIRE /TEST ~profit/lib/test.f
