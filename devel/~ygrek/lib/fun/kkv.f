@@ -7,7 +7,7 @@
 
 : kkv-extract [CHAR] $ PARSE -TRAILING ;
 
-\ вкомпильнуть строку a u в кодофайл и вернуть адрес и длину вкомпилированного образа
+\ вкомпилить строку a u в кодофайл и вернуть адрес и длину вкомпилированного образа
 : -STRING- ( a u -- a1 u ) HERE -ROT S", COUNT ;
 
 : $Date: kkv-extract ; IMMEDIATE
