@@ -1,7 +1,7 @@
 \ $Id: devel/~ygrek/lib/re/ext.f,v since-d88dfd2 2007/07/09 13:41:47 ygreks Exp $
 \ Дополнительные строковые операции с регекспами
 
-REQUIRE RE" ~ygrek/lib/re/re.f
+REQUIRE re_match? ~ygrek/lib/re/re.f
 
 : re_search { a u re -- a1 u1 }
   a u
