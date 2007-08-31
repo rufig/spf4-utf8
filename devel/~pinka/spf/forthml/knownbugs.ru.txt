@@ -1,0 +1,9 @@
+\ 31.Aug.2007
+
+Определенные локально пространства имен (xmlns) не воспринимаются.
+  libxml2: список xmlns есть только у корневого элемента
+  -- http://xmlsoft.org/namespaces.html
+
+
+
+$Id: devel/~pinka/spf/forthml/knownbugs.ru.txt,v since-292ee08 2007/08/31 16:01:59 ruv Exp $
