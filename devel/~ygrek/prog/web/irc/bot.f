@@ -1,3 +1,11 @@
+\ $Id: devel/~ygrek/prog/web/irc/bot.f,v since-764b206 2007/09/15 15:57:59 ygreks Exp $
+\ IRC bot
+\ Требуемые библиотеки :
+\ sqlite3.dll - http://sqlite.org/download.html
+\ libexslt.dll libxslt.dll libxml2.dll iconv.dll zlib1.dll - http://zlatkovic.com/pub/libxml/
+\ libcurl.dll - http://curl.haxx.se/latest.cgi?curl=win32-devel-ssl
+\ zlibwapi.dll - http://www.winimage.com/zLibDll/
+
 REQUIRE ACCERT( lib/ext/debug/accert.f
 0 ACCERT-LEVEL ! \ не компилировать ACCERT'ы
 
