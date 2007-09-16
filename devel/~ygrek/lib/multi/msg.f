@@ -3,7 +3,7 @@
 \ сырое
 
 REQUIRE [IF] lib/include/tools.f
-REQUIRE STR@ ~ac/lib/str4.f
+REQUIRE STR@ ~ac/lib/str5.f
 REQUIRE LAMBDA{ ~pinka/lib/lambda.f
 REQUIRE #define ~af/lib/c/define.f
 REQUIRE NEW-CS ~pinka/lib/multi/critical.f
@@ -48,7 +48,6 @@ VALUE /node-msg
 
 HEAP-ID VALUE process-heap
 
-: >STR ( a u -- s ) "" >R R@ STR+ R> ;
 : STRCOPY ( s -- s' ) STR@ >STR ;
 
 : CREATE-THREAD ( x task -- th ti )
