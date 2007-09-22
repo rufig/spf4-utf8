@@ -1,6 +1,8 @@
 \ $Id: lib/ext/const.f,v since-8549ede 2007/09/22 09:21:22 ygreks Exp $
 \ Константы времени компиляции
 
+\ Ветка от ~day/wincons/wc.f v1.5
+
 \ REQUIRE +LibraryDirName  src/win/spf_win_module.f
 REQUIRE TryOpenFile      lib/ext/util.f
 
@@ -82,7 +84,7 @@ WARNING !
 ;
 
 \ сохранённый образ не будет пытаться использовать константы
-\ которые были подгружены в предыдущем режиме интерпретации
+\ которые были подгружены в родительском сеансе
 \ ~ruvim 21.09.2007
 ..: AT-PROCESS-STARTING ChainOfConst 0! ;..
 
