@@ -2,7 +2,7 @@
 <xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="1.0" >
 <xsl:output encoding="utf-8" method="html" doctype-public="-//W3C//DTD HTML 4.01 Transitional//EN"/>
 
-<!-- $Id: tools/xsl/devel.xsl,v since-3420c24 2007/08/19 18:31:38 ygreks Exp $ -->
+<!-- $Id: tools/doc/devel.xsl,v since-e54d508 2007/09/22 11:08:55 ygreks Exp $ -->
 <!--
  Script for converting devel.xml to HTML
  Expects string params :
