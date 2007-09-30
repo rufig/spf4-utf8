@@ -19,6 +19,9 @@
 
   zlib_compress и zlib_uncompress [ addr u -- addr2 u2 ]
   используют формат zlib deflate [RFC1950]
+
+  [Добавление 01.10.2007] dll удален с CVS. Если не можете найти,
+  где скачать, то можно отсюда: http://www.forth.org.ru/ext/zlib.dll [2003г]
 )
 
 WINAPI: compress   zlib.dll
