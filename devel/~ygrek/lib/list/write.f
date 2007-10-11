@@ -51,9 +51,9 @@ VECT (print-list)
 
 \ Распечатать список, строковое представление пригодное для восстановление EVALUATE'ом
 \ В момент выполнения EVALUATE потребуются слова
-\ " из ~ac/lib/str5.f
-\ lst( и компания из ~ygrek/lib/list/ext.f
-\ PARSE-DATA и >STR из этой либы
+\ >STR из ~ac/lib/str5.f
+\ lst( % %l %s )lst из ~ygrek/lib/list/ext.f
+\ PARSE-DATA из этой либы
 : print-list ( node -- )
    ." lst( "
    BEGIN
