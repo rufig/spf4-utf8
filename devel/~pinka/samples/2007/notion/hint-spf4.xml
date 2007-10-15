@@ -4,6 +4,10 @@
 <!-- 2006-2007 ruvim@forth.org.ru -->
 <!-- $Id: devel/~pinka/samples/2007/notion/hint-spf4.xml,v since-2054c01 2007/09/24 15:27:56 ruv Exp $ -->
 
+<h2>Параграфы на памятку</h2>
+
+<toc/>
+
 <chapter id="quit"><title>Интерактивная отладка</title>
 <p>Слово QUIT позволяет включить интерактивный режим
 прямо в необходимом контексте — и проверить
