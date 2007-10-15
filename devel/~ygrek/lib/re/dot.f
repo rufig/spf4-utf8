@@ -1,6 +1,7 @@
 \ $Id: devel/~ygrek/lib/re/dot.f,v since-df361ff 2007/07/09 13:40:25 ygreks Exp $
 \ Представление структуры RE в виде dot диаграммы
 
+REQUIRE ANSI-FILE lib/include/ansi-file.f
 REQUIRE re_match? ~ygrek/lib/re/re.f
 REQUIRE DOT-LINK ~ygrek/lib/dot.f
 
