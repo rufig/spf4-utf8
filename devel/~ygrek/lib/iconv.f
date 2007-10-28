@@ -1,5 +1,5 @@
 \ $Id: devel/~ygrek/lib/iconv.f,v since-bab581d 2007/07/18 18:41:47 ygreks Exp $
-\ РћР±С‘СЂС‚РєР° Рє iconv
+\ wrapper for iconv
 \ more to do
 
 REQUIRE CAPI: ~af/lib/c/capi.f
@@ -19,7 +19,7 @@ WINAPI: _errno MSVCRT.DLL
 MODULE: iconv
 
 : convert { a u cd | buf addr size u2 s -- s }
-   u 10 MAX -> size \ РґР»СЏ СЃР»РёС€РєРѕРј РєРѕСЂРѕС‚РєРѕР№ РІС…РѕРґРЅРѕР№ СЃС‚СЂРѕРєРё РіР°СЂР°РЅС‚РёСЂСѓРµРј РґРѕСЃС‚Р°С‚РѕС‡РЅС‹Р№ СЂР°Р·РјРµСЂ Р±СѓС„РµСЂР°
+   u 10 MAX -> size
    size ALLOCATE THROW -> buf
    "" -> s
    0 0 0 0 cd libiconv DROP \ set to initial state
