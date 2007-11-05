@@ -1,30 +1,43 @@
+\ $Id: devel/~day/lib/memreport.f,v since-362c650 2007/11/05 10:05:16 ygreks Exp $
 ( Report all memory leaks, just use MemReport word )
 ( Use it for debug purposes, mind - it slowdowns the program! )
 ( [c] Dmitry Yakimov ftech@tula.net )
 
-( + понимает str4.f
+(
   + выводит не только утечки но распечатку стека возвратов при их возникновении
   + многопоточна, может выводить отчеты для отдельных потоков, MemReportThread
+  + отметки блоков памяти с воможностью указать диапазон для вывода в отчёте
 )
+
+REQUIRE /TEST ~profit/lib/testing.f
+REQUIRE RTRACE ~ygrek/lib/debug/rtrace.f
+REQUIRE HEAP-ID ~pinka/spf/mem.f
+
+\ прячем всё внутрь т.к. эта либа для отладки и увеличение размера не критично
+\ а отсутствие дополнительных глюков от каких-нибудь переопределений - существенно
+MODULE: _VOC_MEMREPORT
 
 REQUIRE CZGETMEM ~yz/lib/common.f
 REQUIRE MALLOCATE ~yz/lib/gmem.f
 
-: GALLOCATE MALLOCATE 0 ;
-: GFREE MFREE ERR ;
+  MODULE: inner
 
-: ALLOCATE-ORIG ALLOCATE ;
-: ALLOCATE GALLOCATE ;
-: FREE-ORIG FREE ;
-: FREE GFREE ;
+  : ALLOCATE MALLOCATE 0 ;
+  : FREE MFREE ERR ;
 
-REQUIRE list: ~day/lib/staticlist.f
-\ REQUIRE REPLACE-WORD lib/ext/patch.f
+  EXPORT
 
-: FREE FREE-ORIG ;
-: ALLOCATE ALLOCATE-ORIG ;
+  ( Обязательно подключаем явно чтобы гарантировать
+    глобальное выделение памяти для списка журнала )
+  S" ~day/lib/staticlist.f" INCLUDED
 
-5 CONSTANT TRACE_DEPTH
+  ;MODULE
+
+20 CONSTANT TRACE_DEPTH
+
+0 VALUE CURRENT-GENERATION
+
+FALSE VALUE SHOW-FAILED-FREE?
 
 /node
 CELL -- .fileNameA
@@ -33,6 +46,8 @@ CELL -- .curstr
 CELL -- .addr
 CELL -- .size
 CELL -- .threadId
+CELL -- .heapId
+CELL -- .generation
 TRACE_DEPTH CELLS -- .stackTrace
 CONSTANT /allocList
 
@@ -40,31 +55,28 @@ CONSTANT /allocList
 
 WINAPI: GetCurrentThreadId KERNEL32.DLL
 
-: DebugAlloc ( n line addr u -- addr ior )
+: PrintTrace ( node )
+    .stackTrace TRACE_DEPTH CELLS
+    OVER + SWAP
+    DO
+       I STACK-ADDR. DROP
+    CELL +LOOP
+;
+
+: DebugAlloc ( addr n line filename-addr filename-u -- addr ior )
     AllocList AllocateNode >R
     R@ .fileNameU !
     R@ .fileNameA !
     R@ .curstr !
-    DUP R@ .size !
     GetCurrentThreadId R@ .threadId !
-    ALLOCATE
-    OVER R@ .addr !
+    HEAP-ID R@ .heapId !
+    R@ .size !
+    R@ .addr !
+    CURRENT-GENERATION R@ .generation !
 
-\ хак для уменьшения вывода в str4.f
-    RP@ CELL+ @ WordByAddr S" SALLOCATE" COMPARE 0=
-    IF
-      RP@ CELL+ @ R@ .stackTrace !
-      R@ .stackTrace CELL+ 0!
-      15 CELLS RP@ + CELL+ ( skip ourselfes) R@ .stackTrace 2 CELLS + TRACE_DEPTH 2 -
-    ELSE
-      RP@ CELL+ ( skip ourselfes) R@ .stackTrace TRACE_DEPTH
-    THEN CELLS MOVE
+    RP@ CELL+ ( skip ourselfes) R@ .stackTrace TRACE_DEPTH CELLS MOVE
 
-    DUP
-    IF
-       R@ FreeNode
-    THEN R> DROP
-
+    RDROP
 ;
 
 : cur-file
@@ -74,7 +86,7 @@ WINAPI: GetCurrentThreadId KERNEL32.DLL
     THEN
 ;
 
-: ALLOCATE ( n -- addr ior )
+: MEMREPORT-ALLOCATE ( addr n -- )
     STATE @
     IF
        CURSTR @ POSTPONE LITERAL
@@ -95,34 +107,84 @@ USER vAddr
     AllocList ?ForEach: (FindMem)
 ;
 
+: MEMREPORT-FREE ( addr -- )
+    DUP FindMem DUP
+    IF ( addr node )
+      NIP
+      DUP .heapId @ HEAP-ID <>
+      IF
+        CR ." MEMREPORT wrong heap (FREE) : "
+        DUP .addr @ .
+        DUP .heapId @ ." heap " .
+        HEAP-ID ." current " .
+        CR ."  Block was allocated at : "
+        CR
+        DUP PrintTrace
+        RTRACE
+      THEN
+      FreeNode
+    ELSE ( addr 0 )
+      DROP
+      SHOW-FAILED-FREE?
+      IF
+        CR ." MEMREPORT: FREE: Block was not previously allocated at " .
+        RTRACE
+      ELSE
+        DROP
+      THEN
+    THEN
+;
+
+EXPORT
+
+: ALLOCATE ( n -- addr ior )
+   >R
+   R@ ALLOCATE ( addr ior )
+   \ AllocList listSize CR ." Size : " .
+   \ CR ." ALLOC : " OVER .
+   DUP IF RDROP EXIT THEN \ в случае неудачи выделения памяти - не журналируем
+   OVER R> MEMREPORT-ALLOCATE ;
+
+: HEAP-COPY ( addr u -- addr1 )
+  >R
+  R@ HEAP-COPY ( addr1 )
+  DUP R> MEMREPORT-ALLOCATE ;
 
 : FREE ( addr -- ior )
-    DUP FindMem ?DUP
-    IF FreeNode THEN
-    FREE
+  \ AllocList listSize CR ." Size - " .
+  DUP MEMREPORT-FREE FREE ;
+
+: RESIZE ( addr n -- addr2 ior )
+   2DUP RESIZE
+   ?DUP IF 2SWAP 2DROP EXIT THEN \ при неудаче - ничего не делаем
+   \ иначе делаем исправления в журнале
+   ( addr n addr2 )
+   ROT MEMREPORT-FREE
+   2DUP SWAP MEMREPORT-ALLOCATE
+   NIP 0 ;
+
+: ClearMemInfo ( -- )
+   ['] FreeNode AllocList ForEach \ FreeList is broken?
 ;
 
-: ClearMemInfo
-    AllocList FreeList
-;
-
-: PrintTrace ( node )
-    .stackTrace TRACE_DEPTH CELLS
-    OVER + SWAP
-    DO
-       I STACK-ADDR. DROP
-    CELL +LOOP
-;
+DEFINITIONS
 
 USER vLeaks
 USER vSize
 USER vThreadId
+USER vGeneration
 
 : (printNode) ( node -- )
     vThreadId @
     IF
        DUP .threadId @ vThreadId @ = 0=
        IF DROP EXIT THEN
+    THEN
+
+    vGeneration @
+    IF
+        DUP .generation @ vGeneration @ <
+        IF DROP EXIT THEN
     THEN
 
     >R
@@ -146,21 +208,31 @@ USER vThreadId
 : (countMem)
     vThreadId @
     IF
-       DUP .threadId @ vThreadId @ = 0=
-       IF DROP EXIT THEN
+        DUP .threadId @ vThreadId @ = 0=
+        IF DROP EXIT THEN
+    THEN
+
+    vGeneration @
+    IF
+        DUP .generation @ vGeneration @ <
+        IF DROP EXIT THEN
     THEN
 
     .size @ vSize +!
     1 vLeaks +!
 ;
 
-: countMem
+EXPORT
+
+: countMem ( -- size n )
     vLeaks 0!
     vSize 0!
     AllocList ForEach: (countMem)
     vSize @
     vLeaks @
 ;
+
+DEFINITIONS
 
 : (MemReport)
     ." File                          Line         Address           Size     Thread ID" CR
@@ -171,6 +243,20 @@ USER vThreadId
 
     countMem ." Code contains " . ." leaks, they take " . ." bytes"
     CR
+;
+
+: (rm) ( node )
+    DUP .threadId @ vThreadId @ =
+    IF FreeNode
+    ELSE DROP
+    THEN
+;
+
+EXPORT
+
+: RemoveThreadMemoryInfo ( threadId -- )
+    vThreadId !
+    AllocList ForEach: (rm)
 ;
 
 : MemReport ( -- )
@@ -185,37 +271,94 @@ USER vThreadId
     (MemReport)
 ;
 
-: (rm) ( node )
-    DUP .threadId @ vThreadId @ =
-    IF FreeNode
-    ELSE DROP
-    THEN
-;
+\ Установить новую отметку и вернуть её номер
+: NewMemoryMark ( -- n ) CURRENT-GENERATION 1+ DUP TO CURRENT-GENERATION ;
 
-: RemoveThreadMemoryInfo ( threadId )
-    vThreadId !
-    AllocList ForEach: (rm)
-;
+\ В отчёте MemReport показывать только те блоки памяти что были выделены после отметки n
+\ 0 для того чтобы показывать все блоки
+: SetReportMark ( n -- ) vGeneration ! ;
+
+: ShowFailedFree ( -- ) TRUE TO SHOW-FAILED-FREE? ;
+: HideFailedFree ( -- ) FALSE TO SHOW-FAILED-FREE? ;
 
 ..: AT-THREAD-FINISHING GetCurrentThreadId RemoveThreadMemoryInfo ;..
 
-\EOF
+;MODULE
 
-~ac/lib/str4.f
+\ -----------------------------------------------------------------------
 
-: test "   " ;
+/TEST
 
-:NONAME test ; TASK: trah
+REQUIRE STR@ ~ac/lib/str5.f
+REQUIRE TESTCASES ~ygrek/lib/testcase.f
 
-0 trah START DROP
+TESTCASES memreport
 
-\ EOF
-STARTLOG
+\ test simple
+\ -------------------------------------------
 
+MemReport
+(( countMem -> 0 0 ))
+CR
 
-: test "  " ;
+" string1" " foobar :)" " leaky leaky string"
 
-: tt 100 ALLOCATE THROW ;
+(( countMem NIP 0= -> FALSE ))
+STRFREE STRFREE STRFREE
+(( countMem NIP -> 0 ))
 
+\ test threads
+\ -------------------------------------------
 
-\ MemReport
+FALSE VALUE stop-tasks
+
+:NONAME 100 ALLOCATE THROW DROP . BEGIN stop-tasks 0= WHILE 100 PAUSE REPEAT ; TASK: test1
+: run-tasks 10 0 DO I test1 START DROP LOOP ;
+run-tasks
+200 PAUSE \ wait for all threads to start
+(( countMem NIP -> 10 ))
+TRUE TO stop-tasks
+200 PAUSE \ wait for all threads to finish
+(( countMem NIP -> 0 )) \ threads die and memory is freed and DebugAlloc records are deleted
+
+\ test memory marks
+\ -------------------------------------------
+
+: LEAK ALLOCATE THROW DROP ;
+
+: inner
+   NewMemoryMark SetReportMark
+   100 LEAK
+   200 LEAK
+   CR ." inner leaks : " countMem . .
+   ;
+
+: outer
+   2000 LEAK
+   100000 ALLOCATE THROW
+   inner
+   FREE THROW
+   3000 LEAK
+;
+
+outer
+
+CR .( inner with subsequent leaks : ) countMem . .
+(( countMem -> 3300 3 ))
+0 SetReportMark
+CR .( all leaks : ) countMem . .
+(( countMem -> 5300 4 ))
+
+CR
+ClearMemInfo
+MemReport
+(( countMem -> 0 0 ))
+
+200 ALLOCATE THROW DUP 200 HEAP-COPY
+(( countMem -> 400 2 ))
+FREE THROW
+(( countMem -> 200 1 ))
+FREE THROW
+(( countMem -> 0 0 ))
+
+END-TESTCASES
