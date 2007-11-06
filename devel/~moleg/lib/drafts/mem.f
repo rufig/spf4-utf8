@@ -5,7 +5,6 @@
 \ все слова набраны на нижнем регистре, чтобы не путать их с системными
 \ следующий код интересен с точки зрения переносимости, а не скорости!!!
 
- REQUIRE ?DEFINED devel/~moleg/lib/util/ifdef.f
  REQUIRE B@       devel/~moleg/lib/util/bytes.f
  REQUIRE TILL     devel/~moleg/lib/util/for-next.f
 
