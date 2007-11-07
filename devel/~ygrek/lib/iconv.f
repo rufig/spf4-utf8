@@ -10,7 +10,8 @@ REQUIRE /TEST ~profit/lib/testing.f
 2 CAPI: libiconv_open  iconv.dll
 1 CAPI: libiconv_close iconv.dll
 
-WINAPI: _errno MSVCRT.DLL
+\ iconv depends on msvcrt anyway so it is not an issue
+WINAPI: _errno msvcrt.dll
 
 7 CONSTANT E2BIG
 22 CONSTANT EINVAL
@@ -62,4 +63,3 @@ TESTCASES UTF>WIN and back
 (( S" Тест" WIN>UTF DUP STR@ S" РўРµСЃС‚" TEST-ARRAY STRFREE -> ))
 (( S" РўРµСЃС‚" UTF>WIN DUP STR@ S" Тест" TEST-ARRAY STRFREE -> ))
 END-TESTCASES
-
