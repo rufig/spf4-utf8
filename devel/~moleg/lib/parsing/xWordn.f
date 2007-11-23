@@ -7,7 +7,7 @@
  REQUIRE s"       devel/~moleg/lib/strings/string.f
  REQUIRE B@       devel/~moleg/lib/util/bytes.f
 
-\ заполнить список разделителей
+\ заполнить таблицу-список разделителей
 : +delimiters ( asc # addr --> )
               >R SWAP
               BEGIN OVER WHILE
@@ -16,7 +16,7 @@
               REPEAT
               2DROP RDROP ;
 
-\ создать список разделителей
+\ создать список разделителей, например:
 \ s" список ограничителей в строке\n\t\000" Delimiter: name
 : Delimiter: ( asc # --> )
              CREATE HERE DUP 256 DUP ALLOT ERASE
