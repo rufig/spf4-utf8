@@ -21,7 +21,15 @@ VECT SHEADER
      IF DROP 2DUP TYPE ."  isn't unique" CR THEN
   THEN
   CURRENT @ +SWORD
+
   ALIGN
+  ( сдвигаем указатель кода так, чтобы при компиляции переменных и векторов )
+  ( следующая ячейка данных, находящаяся после CALL *-CODE была выровнена:  )
+  ALIGN-BYTES @ DUP 4 >
+  IF 5 - ALLOT
+  ELSE 1 - ALLOT
+  THEN
+
   HERE SWAP ! ( заполнили cfa )
 ;
 ' SHEADER1 (TO) SHEADER
@@ -39,10 +47,6 @@ VECT SHEADER
 \ a-addr - адрес поля данных name. Семантика выполнения name может
 \ быть расширена с помощью DOES>.
   SHEADER
-  ALIGN-BYTES @ DUP 4 >
-  IF 5 - ALLOT
-  ELSE 1 - ALLOT
-  THEN
 
   HERE DUP LAST-CFA @ !
   DOES>A ! ( для DOES )
