@@ -1,4 +1,5 @@
- \ произвести реверс бит указанного числа
+\ идея WingLion
+\ реализация ~mOleg
 
  REQUIRE FOR   devel/~moleg/lib/util/for-next.f
 
