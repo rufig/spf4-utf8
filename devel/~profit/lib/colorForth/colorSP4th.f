@@ -152,13 +152,22 @@ NEW: CSPFWords
 \ заводим общий словарь для слов CSPF
 PREVIOUS )
 
+: processWord ( addr u -- ) lastChar colors processChar ;
+
 EXPORT
 
+\ Перехват NOTFOUND-действия для случая "::" -- чтобы не срабатывала логика vocabulary::word
+: NOTFOUND
+2DUP S" ::" COMPARE 0= IF processWord EXIT THEN
+NOTFOUND ;
+
 : startColorSPF
-(: ( addr u -- addr u false | i*x true ) lastChar colors processChar TRUE ;) enqueueNOTFOUND
+(: ( addr u -- addr u false | i*x true ) processWord TRUE ;) enqueueNOTFOUND
 \ [COMPILE] ]
 \ ALSO CSPFWords DEFINITIONS
 ;
+
+: typeNumber . ; \ чтобы можно было обратиться к точке без коллизий с существующим в ядре словом ..
 
 ;MODULE
 
@@ -167,7 +176,6 @@ REQUIRE SEE lib/ext/disasm.f
 
 startColorSPF
 
-typeNumber: .. \ Хех.. Прям морзянка.
 .: RET,.
 ;: LIT,.
 |: ,.
