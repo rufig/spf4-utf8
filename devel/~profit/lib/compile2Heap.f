@@ -157,7 +157,6 @@ vc @ lastBlock @ end-struct-addr HERE - \ узнаём сколько нужно
 DUP 2/ 0 ?DO SetOP I 1 AND IF 0x098D W, ELSE 0x1B8D W, THEN LOOP        \ пишем средние NOP'ы (двухбайтовые) -- LEA ECX, [ECX] / LEA EBX, [EBX]
 1 AND IF SetOP 0x90 C, THEN  \ и (если надо) ставим последний байт -- XCHG EAX, EAX
 
-
 vc @ lastBlock @                 \ запоминаем текущий блок в который компилировали
 vc @ allocatePatch ( block )     \ берём из кучи новый блок
 blocks'Code SWAP nextBlock !     \ связываем новый блок кода с предыдущим
@@ -243,8 +242,8 @@ ClearJpBuff \ так как мы теперь находимся уже в др�
 \ переходы старого нам не нужны ("исправление" для J_@ которое не
 \ учитывает возможность переключения DP )
 \ ещё немножко придушим оптимизатор:
-10 0 DO SetOP LOOP \ выставляем отметки предыдущих операций на один и тот же текущий HERE
-HERE DUP TO LAST-HERE DUP TO :-SET TO J-SET \ выставляем отметки условных и безусловных переходов на текущий HERE
+\ 10 0 DO SetOP LOOP \ выставляем отметки предыдущих операций на один и тот же текущий HERE
+\ HERE DUP TO LAST-HERE DUP TO :-SET TO J-SET \ выставляем отметки условных и безусловных переходов на текущий HERE
 ['] ON-COMPILE-START CFL + KEEP \ сохраняем старое значение контроля
 VC-CHECK TO ON-COMPILE-START \ включаем контроль компиляции на время активности виртуального кодофайла
 \ BACK TO MM_SIZE TRACKING MM_SIZE BDROP  0 TO MM_SIZE \ окончательно глушим оптимизатор, запрещая ему инлайн
