@@ -120,7 +120,4 @@ test{ 0 [IFNOT] 82704958 [ELSE] 36547236 [THEN] 82704958 <> THROW
                [ELSE] ) s" test2 passed "
               [THEN] TYPE ; test2 CR
 
-
-
-
 \ lib/ext/caseins.f CaseInsensitive 0 [IF] [ElSe] s" case insensitive" TYPE CR [THEN]
