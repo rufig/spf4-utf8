@@ -1,6 +1,6 @@
 \ $Id: devel/~ygrek/lib/re/test.f,v since-dbaff27 2007/07/01 14:51:08 ygreks Exp $
 
-S" ~ygrek/~day/lib/memreport.f" INCLUDED
+S" ~day/lib/memreport.f" INCLUDED
 
 REQUIRE TESTCASES ~ygrek/lib/testcase.f
 
