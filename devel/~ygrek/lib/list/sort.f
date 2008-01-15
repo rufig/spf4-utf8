@@ -1,6 +1,7 @@
 \ $Id: devel/~ygrek/lib/list/sort.f,v since-9f0a033 2008/01/07 10:27:04 ygreks Exp $
 \ Сортировка списка
-\ list-sort ( node xt -- )
+\ list-sort ( xt node -- )
+\ list-sort- ( node xt -- )
 \ xt: ( node1-car node2-car -- ? ) \ задаёт порядок
 
 \ S" ~day/lib/memreport.f" INCLUDED
