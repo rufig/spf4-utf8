@@ -1,7 +1,7 @@
 \ $Id: devel/~ygrek/spf/test/floats.f,v since-ce55f26 2007/11/29 21:24:33 ygreks Exp $
 
-lib/include/float2.f
-~ygrek/lib/testcase.f
+REQUIRE >FLOAT lib/include/float2.f
+REQUIRE TESTCASES ~ygrek/lib/testcase.f
 
 TESTCASES floats
 (( 0.99e 1.00e F< -> TRUE ))
