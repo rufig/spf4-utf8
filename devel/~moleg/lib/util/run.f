@@ -40,21 +40,14 @@
     EXIT-ERROR rest
         CompBuf EXECUTE ;
 
-FALSE WARNING !
-
 \ пока так
 \ при входе в определение переменная controls увеличивается на 1
 \ при выходе из определения - уменьшается на 1
 : : 1 controls ! : ;
 : ; controls @ 1 = IFNOT -22 THROW THEN  0 controls ! [COMPILE] ; ; IMMEDIATE
 
-TRUE WARNING !
-
 ?DEFINED test{ \EOF -- Тестовая секцияґ ---------------------------------------
 
 test{ \ пока просто тестирование собираемости
   S" passed" TYPE
 }test
-
-
-
