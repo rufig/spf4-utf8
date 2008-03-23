@@ -37,4 +37,3 @@ MONTH, Dec
 ;
 
 \ NOWADAYS TYPE
-
