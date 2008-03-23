@@ -1,3 +1,5 @@
+\ $Id: src/posix/defwords.f,v since-b7cd621 2008/03/23 08:56:48 ygreks Exp $
+\
 \ Интерфейсы с Linux - определения в словаре экспортируемых функций
 \ [callback, wndproc и т.п.]
 (

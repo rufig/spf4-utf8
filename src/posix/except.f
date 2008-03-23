@@ -1,3 +1,4 @@
+\ $Id: src/posix/except.f,v since-b7cd621 2008/03/23 08:56:48 ygreks Exp $
 ( Обработка аппаратных исключений [деление на ноль, обращение
   по недопустимым адресам, и т.д.] - путем перевода в THROW.
   Copyright [C] 1992-1999 A.Cherezov ac@forth.org

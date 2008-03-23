@@ -1,3 +1,4 @@
+\ $Id: src/posix/memory.f,v since-b7cd621 2008/03/23 08:56:48 ygreks Exp $
 ( Управление памятью.
   Windows-зависимые слова.
   Copyright [C] 1992-1999 A.Cherezov ac@forth.org
