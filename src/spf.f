@@ -14,9 +14,9 @@ WARNING 0!
 : PARSE-NAME NextWord ;
 : UMIN 2DUP U< IF DROP EXIT THEN NIP ;
 
-S" lib/ext/spf-asm.f"    INCLUDED
-S" lib/include/tools.f"       INCLUDED
-S" src/spf_compileoptions.f"  INCLUDED
+S" lib/ext/spf-asm.f"            INCLUDED
+S" lib/include/tools.f"          INCLUDED
+S" src/spf_compileoptions.f"     INCLUDED
 
 ALSO ASSEMBLER DEFINITIONS
 PREVIOUS DEFINITIONS
@@ -54,6 +54,12 @@ C" LAST-HERE" FIND NIP 0= VALUE INLINEVAR
     DUP C, CHARS HERE OVER ALLOT
     SWAP CMOVE 0 C, ;
 
+512 1024 * TO IMAGE-SIZE
+0x8050000 CONSTANT IMAGE-START
+
+0 VALUE .forth
+0 VALUE .forth#
+
 S" src/spf_date.f"                INCLUDED
 S" src/spf_xmlhelp.f"             INCLUDED
 S" src/tc_spf.f"                  INCLUDED
@@ -66,13 +72,18 @@ WARNING 0! \ чтобы не было сообщений isn't unique
 \ Возврата из подпрограммы не будет - адрес на стеке
 \ возвратов может использоваться для fixups.
 
-HERE  DUP HEX .( Base address of the image 0x) U. \ KEY DROP
+
+HERE  DUP HEX .( Base address of the image 0x) U.
+TARGET-POSIX [IF]
+TO .forth
+[ELSE]
 HERE TC-CALL,
+[THEN]
+
 \ ==============================================================
 \ Основные низкоуровневые слова Форта,
 \ независимые от операционной системы
 0x20 TO MM_SIZE
-
 S" src/spf_defkern.f"                INCLUDED
 S" src/spf_forthproc.f"              INCLUDED
 S" src/spf_floatkern.f"              INCLUDED
@@ -82,35 +93,62 @@ S" src/spf_forthproc_hl.f"           INCLUDED
 \ Средства вызова функций Win32 и импорт
 \ функций Windows, используемых ядром SP-Forth
 
+\ Средства вызова внешних динамических библиотек
+\ и константы ОС
+
+TARGET-POSIX [IF]
+S" src/posix/api.f"                  INCLUDED
+S" src/posix/dl.f"                   INCLUDED
+S" src/posix/const.f"                INCLUDED
+[ELSE]
 S" src/win/spf_win_api.f"            INCLUDED
 S" src/win/spf_win_proc.f"           INCLUDED
 S" src/win/spf_win_const.f"          INCLUDED
+[THEN]
 
 \ ==============================================================
 \ Управление памятью
 
+TARGET-POSIX [IF]
+S" src/posix/memory.f"               INCLUDED
+[ELSE]
 S" src/win/spf_win_memory.f"         INCLUDED
+[THEN]
 
 \ ==============================================================
 \ Структурированная обработка исключений (см.также init)
 
 S" src/spf_except.f"                 INCLUDED
+TARGET-POSIX [IF]
+S" src/posix/except.f"               INCLUDED
+[ELSE]
 S" src/win/spf_win_except.f"         INCLUDED
+[THEN]
 
 \ ==============================================================
-\ Файловый и консольный ввод-вывод (Windows-зависимые)
+\ Файловый и консольный ввод-вывод (OC-зависимые)
 
+TARGET-POSIX [IF]
+S" src/posix/io.f"                   INCLUDED
+S" src/posix/con_io.f"               INCLUDED
+S" src/spf_con_io.f"                 INCLUDED
+[ELSE]
 S" src/win/spf_win_io.f"             INCLUDED
 S" src/win/spf_win_conv.f"           INCLUDED
 S" src/win/spf_win_con_io.f"         INCLUDED
 S" src/spf_con_io.f"                 INCLUDED
+[THEN]
 
 \ ==============================================================
 \ Печать чисел
 \ Имя модуля.
 
 S" src/spf_print.f"                  INCLUDED
+TARGET-POSIX [IF]
+S" src/posix/module.f"         INCLUDED
+[ELSE]
 S" src/win/spf_win_module.f"         INCLUDED
+[THEN]
 
 \ ==============================================================
 \ Парсер исходного текста форт-программ
@@ -134,7 +172,7 @@ S" src/macroopt.f"                   INCLUDED
 [ELSE]
 S" src/noopt.f"                      INCLUDED
 [THEN]
-M\ ' DROP (TO) DTST
+M\ ' DROP ' DTST TC-VECT!
 
 S" src/compiler/spf_compile.f"       INCLUDED
 S" src/compiler/spf_wordlist.f"      INCLUDED
@@ -167,34 +205,70 @@ S" src/compiler/spf_inline.f"        INCLUDED
 \ Многозадачность.
 \ CGI
 
+TARGET-POSIX [IF]
+S" src/posix/envir.f"                INCLUDED
+S" src/posix/defwords.f"             INCLUDED
+S" src/posix/mtask.f"                INCLUDED
+S" src/win/spf_win_cgi.f"            INCLUDED
+[ELSE]
 S" src/win/spf_win_envir.f"          INCLUDED
 S" src/win/spf_win_defwords.f"       INCLUDED
 S" src/win/spf_win_mtask.f"          INCLUDED
 S" src/win/spf_win_cgi.f"            INCLUDED
 
-\ ==============================================================
 \ Сохранение системы в exe-файле.
 
 S" src/win/spf_pe_save.f"            INCLUDED
+: DONE
+  CR ." DONE"
+  S" src/done.f" INCLUDED
+;
+[THEN]
 
 \ ==============================================================
 \ Инициализация переменных, startup
 S" src/spf_init.f"                   INCLUDED
 
+TARGET-POSIX [IF]
+\ ==============================================================
+\ Сохранение системы в exe-файле.
+S" src/posix/save.f"                 INCLUDED
+[THEN]
+
 \ ==============================================================
 
-: DONE CR ." DONE"
-  S" src/done.f" INCLUDED
-;
-
-
-TC-LATEST-> FORTH-WORDLIST
-HERE ' (DP) ( целевой DP) EXECUTE !
-TC-WINAPLINK @ ' WINAPLINK EXECUTE !
+CR .( Dummy B, B@ B! and /CHAR )
+: B, C, ; : B@ C@ ; : B! C! ; : /CHAR 1 ;
 
 CR .( =============================================================)
 CR .( Done. Saving the system.)
 CR .( =============================================================)
+CR
+
+TC-LATEST-> FORTH-WORDLIST
+HERE ' (DP) TC-ADDR!
+
+TARGET-POSIX [IF]
+
+\ Перемещаем в виртуальные адреса словарь NON-OPT-WL
+' NON-OPT-WL EXECUTE DUP >VIRT! CELL+ >VIRT!
+' NON-OPT-WL EXECUTE ' NON-OPT-WL TC-VECT!
+
+\ Перемещаем в виртуральные адреса словарь FORTH-WORDLIST
+' FORTH-WORDLIST EXECUTE DUP >VIRT! CELL - >VIRT!
+' FORTH-WORDLIST EXECUTE ' FORTH-WORDLIST TC-VECT!
+
+HERE .forth - TO .forth#
+
+ONLY DEFINITIONS
+
+S" src/xsave.f" 		  INCLUDED
+S" src/spf4.o" XSAVE
+
+[ELSE]
+
+TC-WINAPLINK @ ' WINAPLINK TC-ADDR!
+
 CR
 \ HERE U.
 \ DUP  HERE OVER - S" spf.bin" R/W CREATE-FILE THROW WRITE-FILE THROW
@@ -211,5 +285,6 @@ CREATE-XML-HELP
 FINISH-XMLHELP
 [THEN]
 
-\ SEE CATCH
 EXECUTE
+[THEN]
+

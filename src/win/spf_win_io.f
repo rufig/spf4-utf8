@@ -138,22 +138,6 @@ USER lpNumberOfBytesRead
   -1 = IF GetLastError ELSE 0 THEN
 ;
 
-HEX
-
-CREATE LT 0A0D , \ line terminator
-CREATE LTL 2 ,   \ line terminator length
-
-: DOS-LINES ( -- )
-  0A0D LT ! 2 LTL !
-;
-: UNIX-LINES ( -- )
-  0A0A LT ! 1 LTL !
-;
-
-\ Разделитель строк
-: EOLN ( -- a u ) LT LTL @ ;
-
-DECIMAL
 
 USER _fp1
 USER _fp2

@@ -22,10 +22,10 @@
 
   SFIND IF EXECUTE TRUE EXIT THEN
 
-  S" lib/ENVIR.SPF" +ModuleDirName 2DUP FILE-EXIST 0=
+  S" lib/envir.spf" +ModuleDirName 2DUP FILE-EXIST 0=
   IF
     2DROP
-    S" ENVIR.SPF" +ModuleDirName
+    S" envir.spf" +ModuleDirName
   THEN
 
   R/O OPEN-FILE-SHARED 0=
