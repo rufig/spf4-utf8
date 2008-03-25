@@ -76,6 +76,7 @@
 
 \ -----------------------------------------------------------------------
 
+REQUIRE [IFNDEF] ~nn/lib/ifdef.f
 REQUIRE STR@ ~ac/lib/str5.f
 REQUIRE >= ~profit/lib/logic.f
 REQUIRE состояние ~profit/lib/chartable.f
