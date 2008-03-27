@@ -1,7 +1,7 @@
 \ Dec.2004
 \ $Id: devel/~pinka/samples/2005/lib/replace-str.f,v since-ea22446 2005/03/25 14:19:57 ruv Exp $
 
-REQUIRE STR@ ~ac/lib/str2.f
+REQUIRE STR@ ~ac/lib/str5.f
 
 REQUIRE SPLIT- ~pinka/samples/2005/lib/split.f
 
