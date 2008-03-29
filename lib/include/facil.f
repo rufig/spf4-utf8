@@ -1,6 +1,10 @@
 \ $Id: lib/include/facil.f,v since-a49b038 2008/03/22 11:42:38 ygreks Exp $
 \
 \ Get current local date and time
+\
+\ TIME&DATE ( -- sec min hour day month year )
+\
+\ ms@ ( -- n ) \ the number of milliseconds since some fixed point in the past
 
 REQUIRE [IF] lib/include/tools.f
 
