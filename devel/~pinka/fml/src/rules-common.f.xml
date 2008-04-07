@@ -90,8 +90,10 @@ $Id: devel/~pinka/fml/src/rules-common.f.xml,v since-595c0a3 2007/04/12 17:49:04
   </m>
 </rule>
 
-<rule match="f:unless"><m>
-  0EQ <direct>ZBFW,</direct>
+<rule match="f:unless">
+  `0EQ &amp; T-EXEC
+  <m>
+  <direct>ZBFW,</direct>
   <yield/>
   <direct>RFW</direct>
   </m>
