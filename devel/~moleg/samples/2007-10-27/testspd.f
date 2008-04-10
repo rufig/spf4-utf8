@@ -18,4 +18,3 @@
        ;
 
 : test  ResetProfiles alll alll alll CR CR .AllStatistic ;
-
