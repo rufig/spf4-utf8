@@ -8,6 +8,8 @@ REQUIRE EMBODY    ~pinka/spf/forthml/index.f
 
 `context-native.f.xml EMBODY
 
+  10 CELLS ALLOCATED ASSUME-SCOPE
+
   VARIABLE a
 
   a PUSH-DEVELOP
