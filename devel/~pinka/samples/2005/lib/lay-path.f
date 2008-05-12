@@ -14,6 +14,8 @@ REQUIRE [UNDEFINED]  lib/include/tools.f
 
 [UNDEFINED] CREATE-FOLDER [IF]
 
+[DEFINED] WINAPI: [IF]
+
 [UNDEFINED] CreateDirectoryA [IF]
 WINAPI: CreateDirectoryA   KERNEL32.DLL
 [THEN]
@@ -21,6 +23,12 @@ WINAPI: CreateDirectoryA   KERNEL32.DLL
 : CREATE-FOLDER ( addr u -- ior )
   DROP 0 SWAP CreateDirectoryA ERR
 ;
+[ELSE]
+
+: CREATE-FOLDER ( a u -- ior )
+  DROP 1 <( 511 )) mkdir ?ERR NIP       \ 511 = 0777
+;
+[THEN]
 [THEN]
 
 \ ===
