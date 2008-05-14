@@ -1,4 +1,3 @@
-\ $Id: devel/~af/lib/struct.f,v since-ce8cbd2 2002/08/31 13:45:13 anfilat Exp $
 \ Andrey Filatkin, af@forth.org.ru
 \ Объявление структур, содержащих элементы - функции.
 

@@ -1,4 +1,3 @@
-\ $Id: devel/~af/lib/menu.f,v since-32e1eea 2003/01/06 13:32:50 anfilat Exp $
 \ Высокоуровневая поддержка меню
 
 REQUIRE WinNT?	~ac/lib/win/winver.f

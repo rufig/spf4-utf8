@@ -1,4 +1,3 @@
-\ $Id: devel/~af/lib/stream_io.f,v since-d2ef447 2002/06/18 14:50:22 anfilat Exp $
 \ Work in spf3, spf4
 \ Потоковая версия файлового ввода-вывода.
 
@@ -16,7 +15,7 @@
 \ на запись - май 2002 ~af
 
 
-REQUIRE PAllocSupport  devel/~af/lib/pallocate.f
+REQUIRE PAllocSupport  ~af/lib/pallocate.f
 
 WINAPI: FlushFileBuffers              KERNEL32.DLL
 

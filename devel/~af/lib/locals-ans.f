@@ -1,10 +1,9 @@
-\ $Id: devel/~af/lib/locals-ans.f,v since-fe7b71b 2003/01/07 15:02:18 anfilat Exp $
 \ Work in spf3, spf4
 \ LOCALS from ANS 94.
 \ Use -
 \ LOCALS| n1 n2 n3 |
 
-REQUIRE { devel/~af/lib/locals.f
+REQUIRE { ~af/lib/locals.f
 
 GET-CURRENT ALSO vocLocalsSupport DEFINITIONS
 

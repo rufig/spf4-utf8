@@ -1,4 +1,3 @@
-\ $Id: devel/~af/lib/QuickWNDPROC.f,v since-d2ef447 2002/06/18 14:50:22 anfilat Exp $
 \ 14.May.2002 Tue 12:57 Ruv
 \ 16 May,2002 af  af@forth.org.ru
 ( Когда CALLBACK-функция работает в контексте потока форт-системы,

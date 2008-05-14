@@ -1,4 +1,3 @@
-\ $Id: devel/~af/lib/locals.f,v since-d2ef447 2002/06/18 14:50:22 anfilat Exp $
 \ Work in spf3, spf4
 ( 28.Mar.2000 Andrey Cherezov  Copyright [C] RU FIG
 

@@ -1,4 +1,3 @@
-\ $Id: devel/~af/lib/c/enum.f,v since-c56a54b 2003/01/18 09:02:11 anfilat Exp $
 \ Создание серии констант
 \ enum{ , zero , one DROP 5 , five }
 

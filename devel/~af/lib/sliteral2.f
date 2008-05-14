@@ -1,4 +1,3 @@
-\ $Id: devel/~af/lib/sliteral2.f,v since-ce8cbd2 2002/08/31 13:45:13 anfilat Exp $
 \ Andrey Filatkin, af@forth.org.ru
 
 REQUIRE REPLACE-WORD lib/ext/patch.f

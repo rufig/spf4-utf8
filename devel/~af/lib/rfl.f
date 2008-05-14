@@ -1,14 +1,13 @@
-\ $Id: devel/~af/lib/rfl.f,v since-d2ef447 2002/06/18 14:50:22 anfilat Exp $
 \ Andrey Filatkin, af@forth.org.ru
 \ Work in spf3, spf4
 \ Recent File List
 
-REQUIRE {                 devel/~af/lib/locals.f
-REQUIRE GetIniString      devel/~af/lib/ini.f
-REQUIRE USES              devel/~af/lib/api-func.f
-REQUIRE FileExist         devel/~af/lib/fileexist.f
-REQUIRE STR@              devel/~ac/lib/str2.f
-REQUIRE PAllocSupport     devel/~af/lib/pallocate.f
+REQUIRE {                 ~af/lib/locals.f
+REQUIRE GetIniString      ~af/lib/ini.f
+REQUIRE USES              ~af/lib/api-func.f
+REQUIRE FileExist         ~af/lib/fileexist.f
+REQUIRE STR@              ~ac/lib/str2.f
+REQUIRE PAllocSupport     ~af/lib/pallocate.f
 
 USES user32.dll
 

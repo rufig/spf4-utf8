@@ -1,4 +1,3 @@
-\ $Id: devel/~af/lib/c/capi-func.f,v since-dd05032 2003/02/19 16:53:13 anfilat Exp $
 \ Andrey Filatkin, af@forth.org.ru
 \ NOTFOUND для функций в dll, экспортированных по c-правилам -
 \ стек чистит вызывающий.

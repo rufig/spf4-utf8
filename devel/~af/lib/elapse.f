@@ -1,4 +1,3 @@
-\ $Id: devel/~af/lib/elapse.f,v since-32e1eea 2003/01/06 13:32:50 anfilat Exp $
 \ Таймер
 
 REQUIRE /SYSTEMTIME lib/include/facil.f
