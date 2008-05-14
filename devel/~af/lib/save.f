@@ -1,4 +1,3 @@
-\ $Id: devel/~af/lib/save.f,v since-d2ef447 2002/06/18 14:50:22 anfilat Exp $
 \ Andrey Filatkin, af@forth.org.ru
 \ Work in spf3, spf4
 

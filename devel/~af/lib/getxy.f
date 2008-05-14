@@ -1,4 +1,3 @@
-\ $Id: devel/~af/lib/getxy.f,v since-fe7b71b 2003/01/07 15:02:18 anfilat Exp $
 \ Возвращает позицию курсора в консоли
 
 REQUIRE STRUCT:	lib/ext/struct.f

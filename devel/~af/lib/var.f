@@ -1,4 +1,3 @@
-\ $Id: devel/~af/lib/var.f,v since-c56a54b 2003/01/18 09:02:11 anfilat Exp $
 \ Andrey Filatkin, af@forth.org.ru
 \ Переменные похожие на VALUE, но поддерживающие операцию AT.
 

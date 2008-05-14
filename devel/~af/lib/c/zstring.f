@@ -1,4 +1,3 @@
-\ $Id: devel/~af/lib/c/zstring.f,v since-c56a54b 2003/01/18 09:02:11 anfilat Exp $
 \ Нуль-строки. Технология взята из ~yz\common.f
 
 \ Копирует строку addr u по адресу z. В конец строки записывает 0

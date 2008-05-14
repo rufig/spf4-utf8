@@ -1,4 +1,3 @@
-\ $Id: devel/~af/mc/microclass.f,v since-456d8e8 2003/03/06 15:36:47 anfilat Exp $
 \ Andrey Filatkin, af@forth.org.ru
 \ Переделка ~day/mc/microclass.f
 ( 13.05.2000 Dmitry Yakimov
@@ -41,7 +40,7 @@
      ;
 )
 
-REQUIRE {  devel/~af/lib/locals.f
+REQUIRE {  ~af/lib/locals.f
 
 VOCABULARY MicroClass
 GET-CURRENT ALSO MicroClass DEFINITIONS

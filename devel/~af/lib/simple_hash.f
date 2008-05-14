@@ -1,4 +1,3 @@
-\ $Id: devel/~af/lib/simple_hash.f,v since-d2ef447 2002/06/18 14:50:22 anfilat Exp $
 \ Andrey Filatkin, af@forth.org.ru
 \ Work in spf3, spf4
 \ Либа для работы с массивом строк. Для поиска строки в массиве

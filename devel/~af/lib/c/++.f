@@ -1,4 +1,3 @@
-\ $Id: devel/~af/lib/c/++.f,v since-dd05032 2003/02/19 16:53:13 anfilat Exp $
 \ Andrey Filatkin, af@forth.org.ru
 \ Сишные инкремент\декремент для VAR-переменных.
 

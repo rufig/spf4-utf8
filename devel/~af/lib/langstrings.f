@@ -1,5 +1,3 @@
-\ $Id: devel/~af/lib/langstrings.f,v since-32e1eea 2003/01/06 13:32:50 anfilat Exp $
-
 REQUIRE :M           ~af/lib/nwordlist.f
 REQUIRE USES         ~af/lib/api-func.f
 USES kernel32.dll

@@ -1,5 +1,3 @@
-\ $Id: devel/~af/lib/decr.f,v since-dd05032 2003/02/19 16:53:13 anfilat Exp $
-
 [DEFINED] CODE [IF]
 CODE 1-! ( A -> )
      DEC DWORD [EAX]
