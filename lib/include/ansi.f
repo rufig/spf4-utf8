@@ -14,7 +14,11 @@ REQUIRE CASE         lib/ext/case.f
 REQUIRE /STRING      lib/include/string.f
 REQUIRE [IF]         lib/include/tools.f
 REQUIRE SAVE-INPUT   lib/include/core-ext.f
-REQUIRE RENAME-FILE  devel/~pinka/lib/FileExt.f
+[DEFINED] WINAPI: [IF]
+REQUIRE RENAME-FILE  ~pinka/lib/FileExt.f
+[ELSE]
+REQUIRE RENAME-FILE  lib/posix/file.f
+[THEN]
 REQUIRE D0<          lib/include/double.f
 REQUIRE ANSI-FILE    lib/include/ansi-file.f
 
