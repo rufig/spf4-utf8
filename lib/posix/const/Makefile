@@ -1,6 +1,6 @@
 # $Id: lib/posix/const/Makefile,v since-e9ee80e 2008/06/27 13:22:12 ygreks Exp $
 
-target: linux.const clean
+target: linux.const
 
 %.auto.f: %.gen
 		./$< > $@
