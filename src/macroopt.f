@@ -1,4 +1,9 @@
+\ $Id: src/macroopt.f,v since-eb49c7e 2008/06/29 10:04:40 ygreks Exp $
+\
 \ Оптимизирующий макроподстановшик        Максимов М.О.
+
+' DUP  >VIRT CONSTANT  'DUP
+' DROP >VIRT CONSTANT 'DROP
 
 [UNDEFINED] C>S
 [IF]
