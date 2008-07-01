@@ -1,10 +1,8 @@
 \ изменения для thread-safe
 \ ~ac
 
-REQUIRE [IF]   lib/include/tools.f
+REQUIRE [IF]    lib/include/tools.f
 REQUIRE /STRING lib/include/string.f
-\ : D2* 2DUP D+ ;
-\ : D- DNEGATE D+ ;
 
 0 [IF]
 
