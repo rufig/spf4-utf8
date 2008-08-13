@@ -28,7 +28,7 @@ REQUIRE UNICODE>UTF8  ~ac/lib/win/com/com.f
 
 Require ULT             aliases.f \ набор синонимов
 
-\ лексикон кодогенератора, управляющий стек, управление списки слов:
+\ лексикон кодогенератора, управляющий стек, управление списками слов:
 REQUIRE CODEGEN-WL      ~pinka/spf/compiler/index.f
 
 
@@ -136,20 +136,15 @@ FORTH-WORDLIST PUSH-CURRENT  0 PUSH-WARNING
   ORDER
   sharedlex-hidden::SCOPE-DEPTH IF SHAREDLEX-ORDER. THEN
 ;
-DROP-WARNING  DROP-CURRENT
-
-
-
-SET-ORDER SET-CURRENT
-
-TO ?C-JMP  \ оставлять включенным нельзя, т.к. дает глюки для r-чувствительных слов.
-
-
-forthml-hidden PUSH-SCOPE
 
 `EMBODY             2DUP aka
 
-DROP-SCOPE
+DROP-WARNING  DROP-CURRENT
+
+
+SET-ORDER SET-CURRENT
+TO ?C-JMP  \ оставлять включенным нельзя, т.к. дает глюки для r-чувствительных слов.
+
 
 \ Итого, объектного кода:
 \   библиотеки, расширения и выравнивания -- 50 Кб
