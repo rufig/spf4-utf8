@@ -1,9 +1,11 @@
 \ $Id: lib/ext/patch.f,v since-6864516 2008/08/30 12:27:17 ygreks Exp $
 
+\ : REL@ DUP @ + ;
+
 : REPLACE-WORD ( by-xt what-xt )
     \ http://n2.nabble.com/Прямая-компиляция-векторных-вызовов-td672884.html
     DUP B@ 0xE8 = IF \ if we're replacing defer'red word
-        DUP 1+ REL@ CELL+ ['] _VECT-CODE = IF
+        DUP 1+ DUP @ + CELL+ ['] _VECT-CODE = IF
             >BODY ! EXIT
         THEN
     THEN
