@@ -47,7 +47,7 @@
     <xsl:for-each select="lib">
       <xsl:element name="xi:include">
         <xsl:attribute name="href"><xsl:value-of select="concat('source/',src,'.docbook')"/></xsl:attribute>
-        <xi:fallback><para>Error: "<xsl:value-of select="src"/>" not found.</para></xi:fallback>
+        <xi:fallback><para>Error: "<xsl:value-of select="concat('source/',src,'.docbook')"/>" not found.</para></xi:fallback>
       </xsl:element>
     </xsl:for-each>
   </xsl:element>
