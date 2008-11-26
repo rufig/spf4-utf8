@@ -1,6 +1,5 @@
 \ $Id: devel/~ygrek/prog/web/help.cgi/load.f,v since-f3b0a92 2008/05/12 17:17:57 ygreks Exp $
 
-REQUIRE [IFDEF] ~nn/lib/ifdef.f \ for ~mak/A_IF.F
 REQUIRE as-list ~ygrek/lib/list/more.f
 REQUIRE FileLines=> ~ygrek/lib/filelines.f
 REQUIRE LIKE ~pinka/lib/like.f
