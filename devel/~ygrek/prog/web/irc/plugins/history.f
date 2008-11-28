@@ -30,8 +30,8 @@ MODULE: VOC-IRC-COMMAND
    PRIVMSG
    %[
      stamp %
-     message-text irc-action? >R
-     message-sender stamp Num>Time Time>PAD
+     current-msg-text irc-action? >R
+     current-msg-sender stamp Num>Time Time>PAD
      R> IF " ({s}) {s} {s}" ELSE " ({s}) [{s}] {s}" THEN %s
    ]% vnode as-list log-history append TO log-history
    ACCERT( ." PRIVMSG of history done" CR )
@@ -58,9 +58,9 @@ MODULE: BOT-COMMANDS
      DROP
      S" Strange error. Please file a bugreport" S-REPLY EXIT
      THEN THEN
-     * START{ secs-get-history-> counter counter_max < IF log>string message-sender S-NOTICE-TO counter 1+ TO counter ELSE DROP THEN }EMERGE
+     * START{ secs-get-history-> counter counter_max < IF log>string current-msg-sender S-NOTICE-TO counter 1+ TO counter ELSE DROP THEN }EMERGE
     ELSE
-     START{ n-get-history-> counter counter_max < IF log>string message-sender S-NOTICE-TO counter 1+ TO counter ELSE DROP THEN }EMERGE
+     START{ n-get-history-> counter counter_max < IF log>string current-msg-sender S-NOTICE-TO counter 1+ TO counter ELSE DROP THEN }EMERGE
     THEN
   ;
 
