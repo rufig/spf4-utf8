@@ -1,6 +1,6 @@
 /* $Id: devel/~ygrek/prog/web/help.cgi/some.css,v since-a4285c2 2008/06/14 16:14:21 ygreks Exp $ */
 span.word {font-weight: bold}
-span.stack {}
+span.stack {font-family: courier}
 span.source {color: #888}
 span.source a {color: #888; text-decoration: none}
 span.source a:hover {color: #00F}
