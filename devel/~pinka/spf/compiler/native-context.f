@@ -2,9 +2,8 @@
 \ Управление контекстом трансляции,
 \ постфиксный и прозрачный по стеку данных аналог MODULE: ... EXPORT ... ;MODULE
 
-REQUIRE Require   ~pinka/lib/ext/requ.f
 
-Require >CS control-stack.f \ управляющий стек
+REQUIRE >CS ~pinka/spf/compiler/control-stack.f \ управляющий стек
 
 
 : PARENT-NODE-FROM ( node1 node9 -- node2|0 ) \ node2-->node1
