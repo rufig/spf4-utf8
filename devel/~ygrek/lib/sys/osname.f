@@ -1,6 +1,6 @@
 \ $Id: devel/~ygrek/lib/sys/osname.f,v since-543a191 2008/12/08 16:15:38 ygreks Exp $
 \
-\ OS_NAME ( -- s )
+\ OSNAME-STR ( -- s )
 \ OS name and version as a single string
 
 REQUIRE [DEFINED] lib/include/tools.f
@@ -21,7 +21,7 @@ REQUIRE /OSVERSIONINFO lib/win/osver.f
    R> FREE THROW
 ;
 
-: OS_NAME ( -- s ) OSVER_INFO " Microsoft Windows {n}.{n}.{n}" ;
+: OSNAME-STR ( -- s ) OSVER_INFO " Microsoft Windows {n}.{n}.{n}" ;
 
 [ELSE]
 
@@ -31,7 +31,7 @@ REQUIRE /OSVERSIONINFO lib/win/osver.f
   SWAP IF S" /proc/sys/kernel/version" cat OVER S+ THEN
   DUP " {EOLN}" "  " replace-str- ;
 
-: OS_NAME FALSE uname ;
+: OSNAME-STR FALSE uname ;
 
 [THEN]
 
