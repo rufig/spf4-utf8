@@ -1,7 +1,7 @@
 \ $Id: devel/~ygrek/lib/list/ext.f,v since-357c6d6 2007/05/03 16:03:29 ygreks Exp $
 \ Higher-order functions over lists
 \ Single style
-\ - all words take xt as the last parameter
+\ - all words take xt as the topmost parameter
 \ - all xt's operate on node value
 
 REQUIRE list ~ygrek/lib/list/core.f
