@@ -1,6 +1,7 @@
 \ $Id: devel/~ygrek/lib/list/sort.f,v since-9f0a033 2008/01/07 10:27:04 ygreks Exp $
-\ Сортировка списка
+\ Сортировка списка (список не копируется)
 \ list::sort ( node xt -- )
+\ list::sorted ( node xt -- node2 )
 \ xt: ( v1 v2 -- ? ) \ задаёт порядок
 
 \ S" ~day/lib/memreport.f" INCLUDED
@@ -39,7 +40,7 @@ USER-VALUE list_compare
 
 : COPY-NODE ( n1 n2 -- ) /NODE MOVE ;
 
-: sort1 ( l1 xt -- l2 )
+: sorted ( l1 xt -- l2 )
 \ xt: ( node[i]-car node[j]-car -- ? )
    { orig cmp }
    orig empty? IF orig EXIT THEN
@@ -49,7 +50,7 @@ USER-VALUE list_compare
    ( list_compare ) TO list_compare ;
 
 : sort { orig xt | lst [ /NODE ] tmp prev -- }
-   orig xt sort1 -> lst
+   orig xt sorted -> lst
    lst orig = IF EXIT THEN
    \ Т.к. голова списка в результате сортировки переместилась, меняем содержимое
    \ ячеек так чтобы вернуть голову на место
