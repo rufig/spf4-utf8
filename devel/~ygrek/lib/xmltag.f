@@ -101,8 +101,10 @@ REQUIRE AsQName ~pinka/samples/2006/syntax/qname.f
    }EMERGE
    `body tag
    %[ S" para" S" class" $$ ]% `div atag
-   `p tag
-   S" Test" TYPE ;
+   START{ `p tag
+   S" Test" TYPE `br /tag `i tag S" dsds" TYPE }EMERGE
+   `p tag S" other" TYPE
+   ;
 
 test1
 CR
