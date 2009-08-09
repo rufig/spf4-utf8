@@ -7,6 +7,12 @@ USER uLastApiFunc
   uLastApiFunc !
 ;
 : WINAPI: ( "ИмяПроцедуры" "ИмяБиблиотеки" -- )
+
+  >IN @ NextWord SFIND
+  IF DROP
+     DROP NextWord 2DROP EXIT
+  ELSE 2DROP >IN ! THEN
+
   NEW-WINAPI?
   IF HEADER
   ELSE -1 >IN @ HEADER >IN ! THEN
