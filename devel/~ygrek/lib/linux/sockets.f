@@ -57,7 +57,7 @@ USER TIMEOUT
 : BindSocket TRUE ABORT" BindSocket not implemented" ;
 : ListenSocket TRUE ABORT" ListenSocket not implemented" ;
 : SetSocketTimeout TRUE ABORT" SetSocketTimeout not implemented" ;
-: FastCloseSocket TRUE ABORT" FastCloseSocket not implemented" ;
+: FastCloseSocket CloseSocket ; \ FIXME
 
 /TEST
 
