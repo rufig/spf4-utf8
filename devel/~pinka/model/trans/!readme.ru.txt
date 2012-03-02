@@ -20,13 +20,13 @@
 все управление потоком исполения (этакая инверсия). Пример для f:times
   <def name="EXECUTE-TIMES" ds=" i*x u xt -- j*x ">
     <rem> повторить u раз выполнение xt </rem>
-    SWAP >R <repeat> R@ <while/> DUP >R EXECUTE R> RP@ 1-! </repeat> RDROP DROP
+    >R <repeat> DUP <while/> R@ SWAP >R EXECUTE R> 1- </repeat> RDROP DROP
   </def>
   <r:rule match="f:times"><r:m><q><r:yield/></q> EXECUTE-TIMES </r:m></r:rule>
   <rem> тест:
     0 5 <times> 1 + DUP . </times> DROP
   </rem>
-Но, тут в немедлеленной форме возникает побочный эффект -- на каждой итерации
+Но, тут в немедлеленной форме возникает побочный эффект --
 запись цитаты в пространстве кода (считай, утечка ;)  Так что, такой подход
 более применим при автоматическом управлении памятью.
 
