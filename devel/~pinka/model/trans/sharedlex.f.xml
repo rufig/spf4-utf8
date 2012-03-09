@@ -6,42 +6,40 @@
 
 <comment> Sharedlex extension to the spf4/forthml translator </comment>
 
-<include href="chain-t-native.f.xml"/><rem> only once </rem>
-
 <wordlist name="sharedlex-hidden">
-  <include href="search-order.f.xml"/>
+
+<comment>
+  Теперь по 'using' словари разделяемых лексиконов подключаются
+  на вершину штатного контекста.
+  Родителем f:using должен быть только f:forth (для баланса
+  управляющего стека).
+
+  Отдельный стек поиска для разделяемых лексиконов более
+  не используется.
+  Отдельный стек порождает риск неверного перекрытия имен
+  в силу того, что он может просматриваться либо целиком
+  до штатного стека поиска, либо целиком после.
+</comment>
 
 <export>
-  <alias name="init-sharedlex" word="init-scope"/>
-</export>
-
-<alias name="I-NATIVE-EXT" ds=" c-addr u -- xt true | c-addr u false "  word="I-NATIVE"/>
-
-<init>
- <xt-of name="I-NATIVE-EXT"/> chain-t-native::advice-before
- <comment>
-   Поиск по контексту sharedlex включается в фазу 'I-NATIVE',
-   в которой идет итерпретация обычных форт-слов (поиск по
-   текущему контексту). Таким образом получается, что распознавание
-   квалифицированных слов (имен, уточненных словарем, типа voc::word)
-   автоматически работает и для слов из контекста sharedlex.
-
-   Включение сделано через advice-before — вначале идет поиск
-   по sharedlex, а потом по обычном контексту. См. TODO ниже.
- </comment>
-</init>
-
-<export>
-<def name="SHAREDLEX-ORDER." ds=" -- ">
-  <emit>Shared lexicons:</emit> CR SCOPE-ORDER. CR
-</def>
 
   `lexicon.basics-aligned FORTH-WORDLIST @ CDR-BY-NAME NIP NIP
   `FORTH-KERNEL WORDLIST-NAMED !
 
 <def name="SHAREDLEX-TOP" ds=" -- wid">
-  SCOPE-TOP
+  <rem> SCOPE-TOP </rem>
+  CONTEXT @
+  <comment> временно, для обратной совместимости </comment>
 </def>
+
+`NDROP-SCOPE DEFINED <unless>
+<def name="NDROP-SCOPE" ds=" u -- ">
+  DUP <unless> DROP <exit/></unless>
+  DUP SCOPE-DEPTH UGT <if> -5017 THROW </if>
+  <times> DROP-SCOPE </times>
+</def>
+</unless>
+
 </export>
 
 <wordlist name="deployed"><comment>
@@ -63,10 +61,8 @@
 </def>
 
 <def name="(load-sharedlex)" ds=" d-interface -- wid ">
-  NEST-SCOPE
   GET-ORDER N>R ONLY  <!-- spf4 specific -->
-  <!-- как вариант, здесь FORTH-WORDLIST можно отправлять на дно стека sharedlex,
-  а стек ORDER оставлять пустым (при риске неверного перекрытия)
+  <!--
   FORTH-KERNEL CONTEXT ! -->
   deployed PUSH-CURRENT  <rem> Откладывание идет в базовое хранилище </rem>
   <wordlist name="{ 2DUP }">
@@ -75,7 +71,6 @@
   </wordlist>
   DROP-CURRENT
   NR> SET-ORDER
-  UNNEST-SCOPE
 </def>
 <def name="load-sharedlex" ds=" d-interface -- wid ">
   <xt-of name="(load-sharedlex)"/> WITHIN-FORTH-STORAGE-EXCLUSIVE
