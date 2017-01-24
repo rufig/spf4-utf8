@@ -79,6 +79,9 @@ VARIABLE EXTRA-MEM
 \ для "служебных целей" (например, хранения класса созданного объекта)
 \ по умолчанию заполняется адресом тела процедуры, вызвавшей ALLOCATE
 
+  \ Сразу возвратить ошибку, если добавление служебной ячейки даст переполнение
+  DUP [ 1 CELLS 1+ NEGATE ] LITERAL U> IF DROP 0 -300 EXIT THEN
+
   CELL+ 1 SWAP 2 calloc-adr @ C-CALL
   DUP IF R@ OVER ! CELL+ ( ~~ FIX-MEMTAG ) 0 ELSE -300 THEN
 ;
