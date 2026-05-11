@@ -1,3 +1,4 @@
+\ Error handling
 ( Обработка ошибок.
   Copyright [C] 1992-1999 A.Cherezov ac@forth.org
   Ревизия: Cентябрь 1999
