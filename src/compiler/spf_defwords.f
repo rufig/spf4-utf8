@@ -181,6 +181,10 @@ END-CODE
 \  LIT, RET,
   ['] _CONSTANT-CODE COMPILE, ,
 ;
+
+
+\ See-also: `EXECUTE-SETTER`, `COMPILE-SETTER`, `TRANSLATE-SETTER`.
+
 : VALUE ( x "<spaces>name" -- ) \ 94 CORE EXT
 \ Пропустить ведущие пробелы. Выделить name, ограниченное пробелом. Создать
 \ определение для name с семантикой выполнения, определенной ниже, с начальным
