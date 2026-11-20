@@ -3,7 +3,7 @@
 REQUIRE [IF] lib/include/tools.f
 REQUIRE {    lib/ext/locals.f
 
-REQUIRE bin2gray  ..\gray.f
+REQUIRE bin2gray  ../gray.f
 
 
 1 [IF]

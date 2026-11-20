@@ -1,5 +1,5 @@
 
-REQUIRE CountProfile ..\tester.f
+REQUIRE CountProfile ../tester.f
 
 1 VALUE N
 
