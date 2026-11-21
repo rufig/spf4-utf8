@@ -353,6 +353,8 @@ S" src/compiler/spf_immed_loop.f"    INCLUDED
 S" src/compiler/spf_modules.f"       INCLUDED
 S" src/compiler/spf_inline.f"        INCLUDED
 
+S" src/lib-string.f"                 INCLUDED
+
 \ ==============================================================
 \ Окружение (environment).
 \ Определяющие слова для Windows.
