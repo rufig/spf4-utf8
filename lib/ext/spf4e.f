@@ -98,12 +98,9 @@ align here bl c, 0 c, here over - 2constant posix-param-prefix
   dup [char] ' <> if
     drop exit  \ return a whitespace delimited string
   then then  ( sd.lexeme pchar.first )
-  >r  1 /string \ skip the first char that is a delimiter
-  ( sd.head )
-  dup if ( sd.head[ c-addr u\0 ] )
-  over c@ r@ = if \ a string literal without whitespaces like "foobar"
-    1- rdrop exit
-  then then  ( sd.head )
+  >r over >r 1 /string \ skip the first char that is a delimiter
+  r> 1 match-tail if rdrop exit then \ a literal without spaces, such as "foobar", is already entirely taken
+  ( S: sd.head ; R: pchar.first )
   drop  r> parse  drop  over -
 ;
 
