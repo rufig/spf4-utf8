@@ -104,8 +104,8 @@ synonym -f --force-repl
 
 ( wid.prev ) exchange-complist drop  drop-order
 
-option-forcerepl-id disable-option \ spf4e will terminate on error in the command-line
-\ NB: `SAVE` will inherit the current value of `option-flags`.
+option-forcerepl-id disable-option  inherit-option-flags  \ spf4e will terminate on error in the command-line
+\ NB: `SAVE` inherits `option-flags` from `initial-option-flags`.
 
 
 options-wl dup push-order exchange-complist ( wid.prev )

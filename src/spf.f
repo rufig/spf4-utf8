@@ -437,10 +437,16 @@ S" src/win/spf_pe_save.f"            INCLUDED
 VECT SAVE ( sd.filename -- )  \  example: S" MyForthProgram.exe" SAVE
 
 :NONAME ( sd.filename -- )
+  \ TODO: `CREATE-FILE` and `OPEN-FILE` should not require a file path in ASCIIZ
+  2DUP + C@ 0= IF 0 ELSE ALLOCATE-STRING THROW OVER  THEN  ( sd.filename 0 | sd[+ c-addr1 u].filename-copy c-addr1 ) >R
   AT-SAVING-BEFORE \ NB: the system's state may be changed
-  ['] (SAVE) CATCH >R
+  option-flags >R   reset-option-flags
+  ['] (SAVE) CATCH  ( [ 2*x ior\0 | 0 ].err )
+  R> set-option-flags
+  ( .err )
   AT-SAVING-AFTER \ NB: the system's state should be restored
-  R> THROW
+  R> ?DUP IF FREE THROW THEN
+  ( .err ) THROW
 ; TC-IS( SAVE )
 
 : SAVE-WITH-RESERVE ( u.target-dict-unused  sd.filename-executable )

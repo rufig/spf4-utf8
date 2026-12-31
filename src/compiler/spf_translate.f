@@ -21,8 +21,9 @@ VECT ?LITERAL
 VECT ?SLITERAL
 
 
-1 VALUE option-flags \ NB: they are the same for all threads
-\ NB: `SAVE` will save the current state of `option-flags`; reset it before `SAVE`.
+1 VALUE initial-option-flags ( -- x ) \ it is for a new executable binary file (when saving the system)
+1 VALUE option-flags ( -- x ) \ NB: they are the same for all threads
+\ NB: `SAVE` ensures that option-flags are reset to initial-option-flags in the new binary.
 \ DataType( option-id <: x )
 1 0 LSHIFT CONSTANT option-forcerepl-id \ `quit` to Forth anyway, enabled by default (for backward compatibility)
 1 1 LSHIFT CONSTANT option-batchrepl-id \ terminate process on the first unhandled exception in `QUIT`
@@ -30,6 +31,10 @@ VECT ?SLITERAL
 : is-option-disabled ( option-id -- flag ) option-flags AND 0= ;
 : enable-option ( option-id -- ) option-flags OR  TO option-flags ;
 : disable-option ( option-id -- ) INVERT option-flags AND  TO option-flags ;
+
+: reset-option-flags ( -- )  initial-option-flags TO option-flags ;
+: set-option-flags ( x -- )  initial-option-flags TO option-flags ;
+: inherit-option-flags ( -- )  option-flags TO initial-option-flags ;
 
 
 : DEPTH ( -- +n ) \ 94
