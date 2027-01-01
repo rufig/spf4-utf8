@@ -128,7 +128,7 @@ VECT ?SLITERAL
 \ Note that the system is not required to provide an xt that identifies these semantics.
 \ See: `VALUE`, `VECT`, `USER-VECT`, `USER-VALUE`, `2VALUE`, `FVALUE`.
 
-: ?HAS-SETTER ( xt\xtval -- never  ||  xtval -- xtval )
+: ?HAS-SETTER ( xt\xtval -- never  ;;  xtval -- xtval )
   \ A rought check whether the top paramenter can be an xtval.
   DUP CALL@ 0<> IF DUP >BODY CELL+ CALL@ 0<> IF EXIT THEN THEN
   -32 THROW
@@ -141,7 +141,7 @@ VECT ?SLITERAL
   \ Append the "setter" semanitcs associated with xtval to the current definition.
   >BODY CELL+ ( tca ) COMPILE,
 ;
-: TRANSLATE-SETTER ( any xtval -- ; Compilation: false ;  ||  xtval -- ; Compilation: true )
+: TRANSLATE-SETTER ( any xtval -- ; Compilation: false  ;;  xtval -- ; Compilation: true )
   \ If in interpretation state, perform the "setter" semantics associated with xtval.
   \ Otherwise, append these semantics to the current definition.
   ?HAS-SETTER   COMPILATION IF COMPILE-SETTER ELSE EXECUTE-SETTER THEN
