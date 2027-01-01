@@ -212,9 +212,14 @@ VECT ?SLITERAL
  ELSE RDROP RDROP THEN
 ;
 
-: TRANSLATE-NOTFOUND ( any sd.lexeme -- any )
+: (TRANSLATE-NOTFOUND) ( any sd.lexeme -- any )
   S" NOTFOUND" SFIND IF EXECUTE EXIT THEN 2DROP
   ?SLITERAL
+;
+: TRANSLATE-NOTFOUND ( any sd.lexeme -- any )
+  ['] (TRANSLATE-NOTFOUND) CATCH  DUP IF LEAVE-COMPILATION THEN  THROW
+  \ Forth-2012 does not prohibit the system from modifying `STATE` in this case
+  \ due to an ambiguous condition in the section "3.4 The Forth text interpreter", item (d).
 ;
 
 : FIND-NAME? ( sd.lexeme -- nt true | sd.lexeme false )
